@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Client Inquiry Dashboard | Real Estate Agency</title>
+  <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+  <!-- ============================================
+       Header & Navigation
+       ============================================ -->
+  <header>
+    <div class="header-container">
+      <div class="logo">Real Estate Agency Management System</div>
+      <nav>
+        <ul>
+          <li><a href="../property-listing/property-list.html">Property Listing</a></li>
+          <li><a href="inquiry-dashboard.html" class="active">Client Inquiry</a></li>
+          <li><a href="../agent-commission/commission-summary.html">Agent Commission</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ============================================
+       Main Content
+       Client Inquiry Dashboard
+       BPMN: Inquiries are received, matched, and forwarded to agents
+       ============================================ -->
+  <main>
+    <section>
+      <div class="section-header">
+        <h1>Client Inquiry System</h1>
+        <a href="add-inquiry.html" class="btn btn-primary">➕ New Client Inquiry</a>
+      </div>
+
+      <!-- ============================================
+           Dashboard Statistics
+           Overview of inquiry metrics
+           ============================================ -->
+      <div class="grid mb-lg">
+        <div class="card">
+          <div class="card-body">
+            <h3>📥 Total Inquiries</h3>
+            <p style="font-size: 2em; color: var(--color-accent); font-weight: bold;">487</p>
+            <p class="text-muted">This period</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-body">
+            <h3>🔄 Pending Review</h3>
+            <p style="font-size: 2em; color: var(--color-warning); font-weight: bold;">42</p>
+            <p class="text-muted">Awaiting matching</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-body">
+            <h3>✓ Matched</h3>
+            <p style="font-size: 2em; color: var(--color-success); font-weight: bold;">234</p>
+            <p class="text-muted">Sent to agents</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-body">
+            <h3>🎯 Converted</h3>
+            <p style="font-size: 2em; color: #8E44AD; font-weight: bold;">67</p>
+            <p class="text-muted">Closed deals</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============================================
+           Filters & Search
+           ============================================ -->
+      <div class="card mb-lg">
+        <div class="card-body">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="search">Search by Name or Email</label>
+              <input type="text" id="search" placeholder="e.g., John Doe or john@email.com">
+            </div>
+            <div class="form-group">
+              <label for="status">Filter by Status</label>
+              <select id="status">
+                <option value="">All Inquiries</option>
+                <option value="new">New</option>
+                <option value="matched">Matched</option>
+                <option value="forwarded">Forwarded to Agent</option>
+                <option value="converted">Converted</option>
+                <option value="rejected">Rejected</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="date">Date Range</label>
+              <input type="date" id="date">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============================================
+           Inquiries Table
+           ERD Fields: InquiryID, ClientID, PropertyID, ClientPreferences, InquiryStatus
+           ============================================ -->
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Inquiry ID</th>
+              <th>Client Name</th>
+              <th>Client ID</th>
+              <th>Preferred Property Type</th>
+              <th>Budget Range</th>
+              <th>Status</th>
+              <th>Date Submitted</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- Sample Inquiry Records -->
+            <tr>
+              <td><strong>INQ-0845</strong></td>
+              <td>John Doe</td>
+              <td>CLI-201</td>
+              <td>House</td>
+              <td>₱2,000,000 - ₱4,000,000</td>
+              <td><span class="badge badge-success">Matched</span></td>
+              <td>Nov 19, 2024</td>
+              <td class="btn-group">
+                <a href="matching-results.html?id=INQ-0845" class="btn btn-primary btn-small">View Match</a>
+                <a href="client-details.html?id=CLI-201" class="btn btn-outline btn-small">Details</a>
+              </td>
+            </tr>
+
+            <tr>
+              <td><strong>INQ-0846</strong></td>
+              <td>Jane Smith</td>
+              <td>CLI-202</td>
+              <td>Condo</td>
+              <td>₱1,500,000 - ₱2,500,000</td>
+              <td><span class="badge badge-pending">Pending Review</span></td>
+              <td>Nov 20, 2024</td>
+              <td class="btn-group">
+                <a href="add-inquiry.html" class="btn btn-primary btn-small">Match</a>
+                <a href="client-details.html?id=CLI-202" class="btn btn-outline btn-small">Details</a>
+              </td>
+            </tr>
+
+            <tr>
+              <td><strong>INQ-0847</strong></td>
+              <td>Robert Johnson</td>
+              <td>CLI-203</td>
+              <td>Commercial</td>
+              <td>₱5,000,000 - ₱10,000,000</td>
+              <td><span class="badge badge-success">Matched</span></td>
+              <td>Nov 18, 2024</td>
+              <td class="btn-group">
+                <a href="matching-results.html?id=INQ-0847" class="btn btn-primary btn-small">View Match</a>
+                <a href="client-details.html?id=CLI-203" class="btn btn-outline btn-small">Details</a>
+              </td>
+            </tr>
+
+            <tr>
+              <td><strong>INQ-0848</strong></td>
+              <td>Maria Cruz</td>
+              <td>CLI-204</td>
+              <td>House, Condo</td>
+              <td>₱3,000,000 - ₱5,500,000</td>
+              <td><span class="badge badge-warning">Forwarded to Agent</span></td>
+              <td>Nov 17, 2024</td>
+              <td class="btn-group">
+                <a href="matching-results.html?id=INQ-0848" class="btn btn-primary btn-small">View Match</a>
+                <a href="client-details.html?id=CLI-204" class="btn btn-outline btn-small">Details</a>
+              </td>
+            </tr>
+
+            <tr>
+              <td><strong>INQ-0849</strong></td>
+              <td>Carlos Santos</td>
+              <td>CLI-205</td>
+              <td>Lot</td>
+              <td>₱1,000,000 - ₱2,000,000</td>
+              <td><span class="badge badge-info">Converted</span></td>
+              <td>Nov 15, 2024</td>
+              <td class="btn-group">
+                <a href="matching-results.html?id=INQ-0849" class="btn btn-primary btn-small">View Match</a>
+                <a href="client-details.html?id=CLI-205" class="btn btn-outline btn-small">Details</a>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- ============================================
+           Pagination
+           ============================================ -->
+      <div class="text-center mt-lg mb-lg">
+        <button class="btn btn-outline btn-small">← Previous</button>
+        <span class="mx-sm">Page 1 of 12</span>
+        <button class="btn btn-outline btn-small">Next →</button>
+      </div>
+    </section>
+
+    <!-- ============================================
+         Recent Activities
+         System activity feed
+         ============================================ -->
+    <section>
+      <h2>Recent Activities</h2>
+      <div class="card">
+        <div class="card-body">
+          <div style="border-left: 3px solid var(--color-accent); padding-left: var(--spacing-md); padding-bottom: var(--spacing-lg);">
+            <p><strong>New Inquiry Submitted</strong></p>
+            <p class="text-muted">INQ-0846: Jane Smith - 20 minutes ago</p>
+          </div>
+
+          <div style="border-left: 3px solid var(--color-success); padding-left: var(--spacing-md); padding-bottom: var(--spacing-lg);">
+            <p><strong>Properties Matched</strong></p>
+            <p class="text-muted">2 properties matched for INQ-0845 (John Doe) - 2 hours ago</p>
+          </div>
+
+          <div style="border-left: 3px solid var(--color-warning); padding-left: var(--spacing-md); padding-bottom: var(--spacing-lg);">
+            <p><strong>Inquiry Forwarded to Agent</strong></p>
+            <p class="text-muted">INQ-0848 forwarded to Agent Rodriguez - 3 hours ago</p>
+          </div>
+
+          <div style="border-left: 3px solid #8E44AD; padding-left: var(--spacing-md);">
+            <p><strong>Inquiry Converted</strong></p>
+            <p class="text-muted">INQ-0849 (Carlos Santos) closed deal on PROP-001 - 1 day ago</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============================================
+       Footer
+       ============================================ -->
+  <footer>
+    <div class="footer-content">
+      <p>&copy; 2024 Real Estate Agency Management System | Subsystem 2: Client Inquiry</p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Property Listing System | Real Estate Agency</title>
+  <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+  <!-- ============================================
+       Header & Navigation
+       Consistent across all subsystems
+       ============================================ -->
+  <header>
+    <div class="header-container">
+      <div class="logo">Real Estate Agency Management System</div>
+      <nav>
+        <ul>
+          <li><a href="property-list.html" class="active">Property Listing</a></li>
+          <li><a href="../client-inquiry/inquiry-dashboard.html">Client Inquiry</a></li>
+          <li><a href="../agent-commission/commission-summary.html">Agent Commission</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ============================================
+       Main Content
+       Property Listing Dashboard with filtering & actions
+       ============================================ -->
+  <main>
+    <section>
+      <div class="section-header">
+        <h1>Property Listing System</h1>
+        <a href="add-property.html" class="btn btn-primary">➕ Add New Property</a>
+      </div>
+
+      <!-- ============================================
+           Filters & Search Bar
+           Allows staff to filter properties by status
+           ============================================ -->
+      <div class="card mb-lg">
+        <div class="card-body">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="search">Search by Address or Property ID</label>
+              <input type="text" id="search" placeholder="e.g., 123 Main St or PROP-001">
+            </div>
+            <div class="form-group">
+              <label for="status-filter">Filter by Status</label>
+              <select id="status-filter">
+                <option value="">All Properties</option>
+                <option value="available">Available</option>
+                <option value="sold">Sold</option>
+                <option value="pending">Pending Verification</option>
+                <option value="processing">Processing</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="type-filter">Property Type</label>
+              <select id="type-filter">
+                <option value="">All Types</option>
+                <option value="house">House</option>
+                <option value="condo">Condo</option>
+                <option value="lot">Lot</option>
+                <option value="commercial">Commercial</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============================================
+           Property Table
+           Displays all properties with key ERD fields:
+           PropertyID, OwnerID, Address, Type, Price,
+           AvailabilityStatus, ComplianceDocuments
+           ============================================ -->
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Property ID</th>
+              <th>Owner ID</th>
+              <th>Address</th>
+              <th>Type</th>
+              <th>Price (₱)</th>
+              <th>Status</th>
+              <th>Compliance</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- Sample Data: Property Records -->
+            <tr>
+              <td><strong>PROP-001</strong></td>
+              <td>OWN-101</td>
+              <td>123 Main Street, Metro Manila</td>
+              <td><span class="badge badge-info">House</span></td>
+              <td>₱3,500,000</td>
+              <td><span class="badge badge-success">Available</span></td>
+              <td>✓ Complete</td>
+              <td class="btn-group">
+                <a href="property-details.html?id=PROP-001" class="btn btn-primary btn-small">View</a>
+                <a href="property-details.html?id=PROP-001" class="btn btn-outline btn-small">Edit</a>
+              </td>
+            </tr>
+
+            <tr>
+              <td><strong>PROP-002</strong></td>
+              <td>OWN-102</td>
+              <td>456 Park Avenue, Cebu City</td>
+              <td><span class="badge badge-info">Condo</span></td>
+              <td>₱2,250,000</td>
+              <td><span class="badge badge-pending">Pending Verification</span></td>
+              <td>⚠ Pending</td>
+              <td class="btn-group">
+                <a href="verification-status.html?id=PROP-002" class="btn btn-primary btn-small">Verify</a>
+                <a href="property-details.html?id=PROP-002" class="btn btn-outline btn-small">View</a>
+              </td>
+            </tr>
+
+            <tr>
+              <td><strong>PROP-003</strong></td>
+              <td>OWN-103</td>
+              <td>789 Bayside Lot, Davao</td>
+              <td><span class="badge badge-info">Lot</span></td>
+              <td>₱1,800,000</td>
+              <td><span class="badge badge-warning">Processing</span></td>
+              <td>⚠ Processing</td>
+              <td class="btn-group">
+                <a href="property-details.html?id=PROP-003" class="btn btn-primary btn-small">View</a>
+                <a href="property-details.html?id=PROP-003" class="btn btn-outline btn-small">Edit</a>
+              </td>
+            </tr>
+
+            <tr>
+              <td><strong>PROP-004</strong></td>
+              <td>OWN-104</td>
+              <td>321 Business Plaza, Makati</td>
+              <td><span class="badge badge-info">Commercial</span></td>
+              <td>₱8,500,000</td>
+              <td><span class="badge badge-success">Available</span></td>
+              <td>✓ Complete</td>
+              <td class="btn-group">
+                <a href="property-details.html?id=PROP-004" class="btn btn-primary btn-small">View</a>
+                <a href="property-details.html?id=PROP-004" class="btn btn-outline btn-small">Edit</a>
+              </td>
+            </tr>
+
+            <tr>
+              <td><strong>PROP-005</strong></td>
+              <td>OWN-105</td>
+              <td>654 Residential Enclave, BGC</td>
+              <td><span class="badge badge-info">House</span></td>
+              <td>₱5,200,000</td>
+              <td><span class="badge badge-danger">Sold</span></td>
+              <td>✓ Complete</td>
+              <td class="btn-group">
+                <a href="property-details.html?id=PROP-005" class="btn btn-primary btn-small">View</a>
+                <a href="property-details.html?id=PROP-005" class="btn btn-outline btn-small">Edit</a>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- ============================================
+           Pagination
+           Simple navigation for multiple pages
+           ============================================ -->
+      <div class="text-center mt-lg mb-lg">
+        <button class="btn btn-outline btn-small">← Previous</button>
+        <span class="mx-sm">Page 1 of 5</span>
+        <button class="btn btn-outline btn-small">Next →</button>
+      </div>
+    </section>
+
+    <!-- ============================================
+         Summary Statistics
+         Dashboard metrics for property management
+         ============================================ -->
+    <section>
+      <h2>System Statistics</h2>
+      <div class="grid">
+        <div class="card">
+          <div class="card-body">
+            <h3>📊 Total Properties</h3>
+            <p style="font-size: 2em; color: var(--color-accent); font-weight: bold;">156</p>
+            <p class="text-muted">Active in system</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-body">
+            <h3>✓ Available</h3>
+            <p style="font-size: 2em; color: var(--color-success); font-weight: bold;">98</p>
+            <p class="text-muted">Ready for inquiries</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-body">
+            <h3>⏳ Pending Verification</h3>
+            <p style="font-size: 2em; color: var(--color-warning); font-weight: bold;">24</p>
+            <p class="text-muted">Awaiting staff review</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-body">
+            <h3>✅ Sold</h3>
+            <p style="font-size: 2em; color: var(--color-danger); font-weight: bold;">34</p>
+            <p class="text-muted">Completed transactions</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============================================
+       Footer
+       Consistent across all pages
+       ============================================ -->
+  <footer>
+    <div class="footer-content">
+      <p>&copy; 2024 Real Estate Agency Management System | Subsystem 1: Property Listing</p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Property Verification | Real Estate Agency</title>
+  <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+  <!-- ============================================
+       Header & Navigation
+       ============================================ -->
+  <header>
+    <div class="header-container">
+      <div class="logo">Real Estate Agency Management System</div>
+      <nav>
+        <ul>
+          <li><a href="property-list.html" class="active">Property Listing</a></li>
+          <li><a href="../client-inquiry/inquiry-dashboard.html">Client Inquiry</a></li>
+          <li><a href="../agent-commission/commission-summary.html">Agent Commission</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ============================================
+       Main Content
+       Property Verification Workflow (BPMN Step 2)
+       ============================================ -->
+  <main>
+    <section>
+      <div class="section-header">
+        <h1>Property Verification Status</h1>
+        <div class="btn-group">
+          <a href="property-list.html" class="btn btn-outline">← Back to Listing</a>
+          <a href="property-details.html?id=PROP-002" class="btn btn-outline">View Full Details</a>
+        </div>
+      </div>
+
+      <!-- ============================================
+           Alert: Verification in Progress
+           BPMN: This is the verification stage
+           ============================================ -->
+      <div class="alert alert-warning">
+        <strong>⏳ BPMN Workflow Status:</strong> This property is currently in the <strong>Verification Stage</strong>.
+        Staff members must complete all verification checks before the property can be published and available for client inquiries.
+      </div>
+
+      <!-- ============================================
+           Property Header with Status
+           ============================================ -->
+      <div class="card mb-lg">
+        <div class="card-header">
+          <div style="display: flex; justify-content: space-between; align-items: start;">
+            <div>
+              <h2>456 Park Avenue, Cebu City</h2>
+              <p class="text-muted">Property ID: <strong>PROP-002</strong> | Owner ID: <strong>OWN-102</strong></p>
+            </div>
+            <div style="text-align: right;">
+              <p style="font-size: 28px; color: var(--color-warning); font-weight: bold;">₱2,250,000</p>
+              <span class="badge badge-pending">Pending Verification</span>
+            </div>
+          </div>
+        </div>
+        <div class="card-body">
+          <p><strong>Property Type:</strong> Condo Unit | <strong>Area:</strong> 120 m² | <strong>Year Built:</strong> 2018</p>
+        </div>
+      </div>
+
+      <!-- ============================================
+           BPMN Verification Checklist
+           Critical for moving property to "Published" status
+           ============================================ -->
+      <div class="card mb-lg">
+        <div class="card-header">
+          <h3>BPMN Verification Checklist</h3>
+          <p class="text-muted">Complete all items to publish property (ERD: ComplianceDocuments field)</p>
+        </div>
+        <div class="card-body">
+          <!-- Document Verification -->
+          <h4 style="margin-top: var(--spacing-lg); margin-bottom: var(--spacing-md);">📋 Document Verification</h4>
+
+          <div style="background-color: var(--color-lighter); padding: var(--spacing-md); border-radius: 4px; margin-bottom: var(--spacing-md); display: flex; justify-content: space-between; align-items: center;">
+            <div>
+              <p><strong>✓ Certificate of Title (OCT/TCT)</strong></p>
+              <p class="text-muted">Submitted and Verified</p>
+            </div>
+            <span class="badge badge-success">Verified</span>
+          </div>
+
+          <div style="background-color: var(--color-lighter); padding: var(--spacing-md); border-radius: 4px; margin-bottom: var(--spacing-md); display: flex; justify-content: space-between; align-items: center;">
+            <div>
+              <p><strong>⚠ Proof of Ownership (Deed of Sale)</strong></p>
+              <p class="text-muted">Submitted but needs review - Image quality low</p>
+            </div>
+            <span class="badge badge-warning">In Review</span>
+          </div>
+
+          <div style="background-color: var(--color-lighter); padding: var(--spacing-md); border-radius: 4px; margin-bottom: var(--spacing-md); display: flex; justify-content: space-between; align-items: center;">
+            <div>
+              <p><strong>✓ Tax Declaration</strong></p>
+              <p class="text-muted">Submitted and Verified - Updated 2023</p>
+            </div>
+            <span class="badge badge-success">Verified</span>
+          </div>
+
+          <div style="background-color: var(--color-lighter); padding: var(--spacing-md); border-radius: 4px; margin-bottom: var(--spacing-md); display: flex; justify-content: space-between; align-items: center;">
+            <div>
+              <p><strong>❌ Location Map / Survey Plan</strong></p>
+              <p class="text-muted">Missing - Required for publication</p>
+            </div>
+            <span class="badge badge-danger">Missing</span>
+          </div>
+
+          <div style="background-color: var(--color-lighter); padding: var(--spacing-md); border-radius: 4px; margin-bottom: var(--spacing-md); display: flex; justify-content: space-between; align-items: center;">
+            <div>
+              <p><strong>✓ Barangay Clearance</strong></p>
+              <p class="text-muted">Submitted and Verified</p>
+            </div>
+            <span class="badge badge-success">Verified</span>
+          </div>
+
+          <!-- Property Inspection -->
+          <h4 style="margin-top: var(--spacing-lg); margin-bottom: var(--spacing-md);">🏠 Property Inspection</h4>
+
+          <div style="background-color: var(--color-lighter); padding: var(--spacing-md); border-radius: 4px; margin-bottom: var(--spacing-md); display: flex; justify-content: space-between; align-items: center;">
+            <div>
+              <p><strong>Physical Condition Assessment</strong></p>
+              <p class="text-muted">Scheduled for Nov 25, 2024</p>
+            </div>
+            <span class="badge badge-pending">Pending</span>
+          </div>
+
+          <div style="background-color: var(--color-lighter); padding: var(--spacing-md); border-radius: 4px; margin-bottom: var(--spacing-md); display: flex; justify-content: space-between; align-items: center;">
+            <div>
+              <p><strong>Utility Verification (Water, Electric, Gas)</strong></p>
+              <p class="text-muted">Awaiting owner confirmation</p>
+            </div>
+            <span class="badge badge-pending">Pending</span>
+          </div>
+
+          <!-- Legal Verification -->
+          <h4 style="margin-top: var(--spacing-lg); margin-bottom: var(--spacing-md);">⚖️ Legal Verification</h4>
+
+          <div style="background-color: var(--color-lighter); padding: var(--spacing-md); border-radius: 4px; margin-bottom: var(--spacing-md); display: flex; justify-content: space-between; align-items: center;">
+            <div>
+              <p><strong>Property Lien Check</strong></p>
+              <p class="text-muted">No liens found - Clear title</p>
+            </div>
+            <span class="badge badge-success">Clear</span>
+          </div>
+
+          <div style="background-color: var(--color-lighter); padding: var(--spacing-md); border-radius: 4px; margin-bottom: var(--spacing-md); display: flex; justify-content: space-between; align-items: center;">
+            <div>
+              <p><strong>Zoning & Land Use Compliance</strong></p>
+              <p class="text-muted">Verified - Residential zone compliant</p>
+            </div>
+            <span class="badge badge-success">Compliant</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============================================
+           Verification Summary
+           Overall status and progress tracking
+           ============================================ -->
+      <div class="card mb-lg">
+        <div class="card-header">
+          <h3>Verification Summary</h3>
+        </div>
+        <div class="card-body">
+          <div style="margin-bottom: var(--spacing-lg);">
+            <p><strong>Overall Status:</strong> <span class="badge badge-warning">In Progress</span></p>
+            <p class="text-muted">3 of 5 document requirements completed</p>
+          </div>
+
+          <!-- Progress Bar -->
+          <div style="background-color: var(--color-light); height: 24px; border-radius: 4px; overflow: hidden; margin-bottom: var(--spacing-md);">
+            <div style="background-color: var(--color-warning); height: 100%; width: 60%; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; font-size: 12px;">
+              60% Complete
+            </div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: var(--spacing-md);">
+            <div style="background-color: var(--color-lighter); padding: var(--spacing-md); border-radius: 4px; text-align: center;">
+              <p style="font-size: 24px; color: var(--color-success); font-weight: bold;">3</p>
+              <p class="text-muted">Documents Verified</p>
+            </div>
+            <div style="background-color: var(--color-lighter); padding: var(--spacing-md); border-radius: 4px; text-align: center;">
+              <p style="font-size: 24px; color: var(--color-warning); font-weight: bold;">1</p>
+              <p class="text-muted">In Review</p>
+            </div>
+            <div style="background-color: var(--color-lighter); padding: var(--spacing-md); border-radius: 4px; text-align: center;">
+              <p style="font-size: 24px; color: var(--color-danger); font-weight: bold;">1</p>
+              <p class="text-muted">Missing</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============================================
+           Verification Notes & Actions
+           Staff can add comments and take actions
+           ============================================ -->
+      <div class="card mb-lg">
+        <div class="card-header">
+          <h3>Verification Notes</h3>
+        </div>
+        <div class="card-body">
+          <div style="background-color: var(--color-lighter); padding: var(--spacing-md); border-radius: 4px; margin-bottom: var(--spacing-md); border-left: 3px solid var(--color-accent);">
+            <p><strong>Staff Member:</strong> Maria Garcia | <strong>Date:</strong> Nov 20, 2024</p>
+            <p>Deed of Sale image quality needs improvement. Please request owner to resubmit with better clarity.
+            The current image is too dark and some text is illegible.</p>
+          </div>
+
+          <div style="background-color: var(--color-lighter); padding: var(--spacing-md); border-radius: 4px; border-left: 3px solid var(--color-warning);">
+            <p><strong>Staff Member:</strong> Juan Santos | <strong>Date:</strong> Nov 21, 2024</p>
+            <p>Property inspection scheduled for Nov 25, 2024 at 2:00 PM. Survey plan must be submitted
+            before inspection can be completed. Please contact owner regarding the location map requirement.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============================================
+           Add Verification Note Form
+           Allow staff to add comments
+           ============================================ -->
+      <div class="card mb-lg">
+        <div class="card-header">
+          <h3>Add Verification Note</h3>
+        </div>
+        <div class="card-body">
+          <form>
+            <div class="form-group">
+              <label for="note">Staff Note</label>
+              <textarea id="note" placeholder="Add any verification notes, findings, or action items..." rows="4"></textarea>
+            </div>
+            <div class="btn-group">
+              <button type="submit" class="btn btn-primary">Add Note</button>
+              <button type="reset" class="btn btn-outline">Clear</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- ============================================
+           Verification Actions
+           Staff can approve or reject the property
+           ============================================ -->
+      <div class="card">
+        <div class="card-header">
+          <h3>Verification Actions</h3>
+          <p class="text-muted">BPMN Workflow: Next step after verification is complete</p>
+        </div>
+        <div class="card-body">
+          <div class="alert alert-warning">
+            <strong>⚠️ Action Required:</strong> This property cannot be published until all required documents are submitted
+            and the inspection is completed. Currently pending: Survey Plan and Physical Inspection.
+          </div>
+        </div>
+        <div class="card-footer">
+          <button class="btn btn-secondary">Request Additional Documents</button>
+          <button class="btn btn-outline">Hold Verification</button>
+          <button class="btn btn-success" disabled>✓ Approve & Publish</button>
+          <button class="btn btn-danger">Reject Property</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============================================
+       Footer
+       ============================================ -->
+  <footer>
+    <div class="footer-content">
+      <p>&copy; 2024 Real Estate Agency Management System | Subsystem 1: Property Listing</p>
+    </div>
+  </footer>
+</body>
+</html>

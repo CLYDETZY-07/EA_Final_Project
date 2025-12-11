@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Client Details | Real Estate Agency</title>
+  <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+  <!-- ============================================
+       Header & Navigation
+       ============================================ -->
+  <header>
+    <div class="header-container">
+      <div class="logo">Real Estate Agency Management System</div>
+      <nav>
+        <ul>
+          <li><a href="../property-listing/property-list.html">Property Listing</a></li>
+          <li><a href="inquiry-dashboard.html" class="active">Client Inquiry</a></li>
+          <li><a href="../agent-commission/commission-summary.html">Agent Commission</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ============================================
+       Main Content
+       Client Profile & Contact Information
+       ERD Relationship: One Client has Many Inquiries
+       ============================================ -->
+  <main>
+    <section>
+      <div class="section-header">
+        <h1>Client Profile</h1>
+        <div class="btn-group">
+          <a href="inquiry-dashboard.html" class="btn btn-outline">← Back to Dashboard</a>
+          <a href="add-inquiry.html" class="btn btn-primary">➕ New Inquiry for This Client</a>
+        </div>
+      </div>
+
+      <!-- ============================================
+           Client Header Card
+           ============================================ -->
+      <div class="card mb-lg">
+        <div class="card-header">
+          <div style="display: flex; justify-content: space-between; align-items: start;">
+            <div>
+              <h2>John Doe</h2>
+              <p class="text-muted">Client ID: <strong>CLI-201</strong></p>
+            </div>
+            <div style="text-align: right;">
+              <p class="text-muted">Client Since</p>
+              <p><strong>January 15, 2024</strong></p>
+            </div>
+          </div>
+        </div>
+        <div class="card-body">
+          <div style="display: flex; gap: var(--spacing-xl); flex-wrap: wrap;">
+            <div>
+              <p class="text-muted" style="font-size: 12px;">EMAIL</p>
+              <p><strong>john.doe@email.com</strong></p>
+            </div>
+            <div>
+              <p class="text-muted" style="font-size: 12px;">PHONE</p>
+              <p><strong>+63 917 555 1234</strong></p>
+            </div>
+            <div>
+              <p class="text-muted" style="font-size: 12px;">INQUIRIES</p>
+              <p><strong>5 Active</strong></p>
+            </div>
+            <div>
+              <p class="text-muted" style="font-size: 12px;">STATUS</p>
+              <p><span class="badge badge-success">Active</span></p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============================================
+           Two Column Layout
+           Left: Contact Info | Right: Inquiry History
+           ============================================ -->
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--spacing-lg);">
+
+        <!-- ============================================
+             Left Column: Contact & Basic Information
+             ============================================ -->
+        <div>
+          <!-- Contact Information Card -->
+          <div class="card mb-lg">
+            <div class="card-header">
+              <h3>Contact Information</h3>
+            </div>
+            <div class="card-body">
+              <div style="margin-bottom: var(--spacing-md); padding-bottom: var(--spacing-md); border-bottom: 1px solid var(--color-light);">
+                <p class="text-muted" style="font-size: 12px;">EMAIL</p>
+                <p><strong>john.doe@email.com</strong></p>
+              </div>
+
+              <div style="margin-bottom: var(--spacing-md); padding-bottom: var(--spacing-md); border-bottom: 1px solid var(--color-light);">
+                <p class="text-muted" style="font-size: 12px;">MOBILE PHONE</p>
+                <p><strong>+63 917 555 1234</strong></p>
+              </div>
+
+              <div style="margin-bottom: var(--spacing-md); padding-bottom: var(--spacing-md); border-bottom: 1px solid var(--color-light);">
+                <p class="text-muted" style="font-size: 12px;">ALTERNATE PHONE</p>
+                <p><strong>+63 2 1234 5678</strong></p>
+              </div>
+
+              <div>
+                <p class="text-muted" style="font-size: 12px;">RESIDENTIAL ADDRESS</p>
+                <p><strong>987 Residential Street, Makati, Metro Manila</strong></p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Personal Information Card -->
+          <div class="card mb-lg">
+            <div class="card-header">
+              <h3>Personal Information</h3>
+            </div>
+            <div class="card-body">
+              <div style="margin-bottom: var(--spacing-md); padding-bottom: var(--spacing-md); border-bottom: 1px solid var(--color-light);">
+                <p class="text-muted" style="font-size: 12px;">OCCUPATION</p>
+                <p><strong>Business Executive</strong></p>
+              </div>
+
+              <div style="margin-bottom: var(--spacing-md); padding-bottom: var(--spacing-md); border-bottom: 1px solid var(--color-light);">
+                <p class="text-muted" style="font-size: 12px;">COMPANY</p>
+                <p><strong>Tech Solutions Inc.</strong></p>
+              </div>
+
+              <div style="margin-bottom: var(--spacing-md); padding-bottom: var(--spacing-md); border-bottom: 1px solid var(--color-light);">
+                <p class="text-muted" style="font-size: 12px;">JOINED</p>
+                <p><strong>January 15, 2024</strong></p>
+              </div>
+
+              <div>
+                <p class="text-muted" style="font-size: 12px;">LAST ACTIVITY</p>
+                <p><strong>November 18, 2024</strong></p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Preferences Summary -->
+          <div class="card">
+            <div class="card-header">
+              <h3>General Preferences</h3>
+            </div>
+            <div class="card-body">
+              <div style="margin-bottom: var(--spacing-md); padding-bottom: var(--spacing-md); border-bottom: 1px solid var(--color-light);">
+                <p class="text-muted" style="font-size: 12px;">PREFERRED TYPES</p>
+                <p><strong>House, Condo</strong></p>
+              </div>
+
+              <div style="margin-bottom: var(--spacing-md); padding-bottom: var(--spacing-md); border-bottom: 1px solid var(--color-light);">
+                <p class="text-muted" style="font-size: 12px;">BUDGET RANGE</p>
+                <p><strong>₱2,000,000 - ₱4,000,000</strong></p>
+              </div>
+
+              <div style="margin-bottom: var(--spacing-md); padding-bottom: var(--spacing-md); border-bottom: 1px solid var(--color-light);">
+                <p class="text-muted" style="font-size: 12px;">PREFERRED LOCATION</p>
+                <p><strong>Metro Manila, BGC</strong></p>
+              </div>
+
+              <div>
+                <p class="text-muted" style="font-size: 12px;">INQUIRY TYPE</p>
+                <p><strong>Purchase (Buy)</strong></p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ============================================
+             Right Column: Inquiry History
+             ERD: One Client → Many Inquiries relationship
+             ============================================ -->
+        <div>
+          <!-- Inquiry History Card -->
+          <div class="card">
+            <div class="card-header">
+              <h3>Inquiry History</h3>
+              <p class="text-muted" style="font-size: 12px;">ERD Relationship: Client has 5 Inquiries</p>
+            </div>
+            <div class="table-container">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Inquiry ID</th>
+                    <th>Date</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>INQ-0845</strong></td>
+                    <td>Nov 19, 2024</td>
+                    <td><span class="badge badge-success">Matched</span></td>
+                    <td>
+                      <a href="matching-results.html?id=INQ-0845" class="btn btn-primary btn-small">View</a>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td><strong>INQ-0822</strong></td>
+                    <td>Nov 10, 2024</td>
+                    <td><span class="badge badge-info">Converted</span></td>
+                    <td>
+                      <a href="inquiry-dashboard.html" class="btn btn-primary btn-small">View</a>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td><strong>INQ-0801</strong></td>
+                    <td>Oct 28, 2024</td>
+                    <td><span class="badge badge-warning">Forwarded</span></td>
+                    <td>
+                      <a href="inquiry-dashboard.html" class="btn btn-primary btn-small">View</a>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td><strong>INQ-0765</strong></td>
+                    <td>Oct 5, 2024</td>
+                    <td><span class="badge badge-info">Converted</span></td>
+                    <td>
+                      <a href="inquiry-dashboard.html" class="btn btn-primary btn-small">View</a>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td><strong>INQ-0721</strong></td>
+                    <td>September 15, 2024</td>
+                    <td><span class="badge badge-info">Converted</span></td>
+                    <td>
+                      <a href="inquiry-dashboard.html" class="btn btn-primary btn-small">View</a>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Conversion Statistics -->
+          <div class="card mt-lg">
+            <div class="card-header">
+              <h3>Client Statistics</h3>
+            </div>
+            <div class="card-body">
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--spacing-md); margin-bottom: var(--spacing-lg);">
+                <div style="background-color: var(--color-lighter); padding: var(--spacing-md); border-radius: 4px; text-align: center;">
+                  <p style="font-size: 24px; color: var(--color-accent); font-weight: bold;">5</p>
+                  <p class="text-muted">Total Inquiries</p>
+                </div>
+                <div style="background-color: var(--color-lighter); padding: var(--spacing-md); border-radius: 4px; text-align: center;">
+                  <p style="font-size: 24px; color: var(--color-success); font-weight: bold;">60%</p>
+                  <p class="text-muted">Conversion Rate</p>
+                </div>
+              </div>
+
+              <div style="background-color: var(--color-lighter); padding: var(--spacing-md); border-radius: 4px;">
+                <p class="text-muted" style="font-size: 12px;">AVERAGE TIME TO CONVERSION</p>
+                <p><strong>22 days</strong></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============================================
+           Related Commission Records
+           Shows if this client led to agent commissions
+           Links to Agent Commission System
+           ============================================ -->
+      <div class="card mt-lg">
+        <div class="card-header">
+          <h3>Associated Commission Records</h3>
+          <p class="text-muted" style="font-size: 12px;">From Agent Commission System (Properties Client Purchased)</p>
+        </div>
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Commission ID</th>
+                <th>Property</th>
+                <th>Agent</th>
+                <th>Sale Amount</th>
+                <th>Commission Amount</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>COM-0512</td>
+                <td>PROP-001 (123 Main Street)</td>
+                <td>AG-102: Agent Garcia</td>
+                <td>₱3,500,000</td>
+                <td>₱105,000</td>
+                <td><span class="badge badge-success">Approved</span></td>
+              </tr>
+              <tr>
+                <td>COM-0487</td>
+                <td>PROP-003 (789 Bayside Lot)</td>
+                <td>AG-101: Agent Rodriguez</td>
+                <td>₱1,800,000</td>
+                <td>₱54,000</td>
+                <td><span class="badge badge-success">Approved</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ============================================
+           Client Actions
+           ============================================ -->
+      <div class="card mt-lg">
+        <div class="card-footer">
+          <a href="inquiry-dashboard.html" class="btn btn-outline">Back to Dashboard</a>
+          <button class="btn btn-primary">Edit Client Information</button>
+          <a href="add-inquiry.html" class="btn btn-success">➕ Create New Inquiry</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============================================
+       Footer
+       ============================================ -->
+  <footer>
+    <div class="footer-content">
+      <p>&copy; 2024 Real Estate Agency Management System | Subsystem 2: Client Inquiry</p>
+    </div>
+  </footer>
+</body>
+</html>

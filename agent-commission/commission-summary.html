@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Commission Summary | Real Estate Agency</title>
+  <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+  <!-- ============================================
+       Header & Navigation
+       ============================================ -->
+  <header>
+    <div class="header-container">
+      <div class="logo">Real Estate Agency Management System</div>
+      <nav>
+        <ul>
+          <li><a href="../property-listing/property-list.html">Property Listing</a></li>
+          <li><a href="../client-inquiry/inquiry-dashboard.html">Client Inquiry</a></li>
+          <li><a href="commission-summary.html" class="active">Agent Commission</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ============================================
+       Main Content
+       Agent Commission Summary
+       BPMN: Commissions are computed, verified, and approved
+       ============================================ -->
+  <main>
+    <section>
+      <div class="section-header">
+        <h1>Agent Commission System</h1>
+        <a href="add-commission.html" class="btn btn-primary">➕ Add Commission Record</a>
+      </div>
+
+      <!-- ============================================
+           Commission Statistics Dashboard
+           ============================================ -->
+      <div class="grid mb-lg">
+        <div class="card">
+          <div class="card-body">
+            <h3>💰 Total Commissions (This Month)</h3>
+            <p style="font-size: 2em; color: var(--color-accent); font-weight: bold;">₱987,500</p>
+            <p class="text-muted">Pending & Approved</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-body">
+            <h3>✓ Approved</h3>
+            <p style="font-size: 2em; color: var(--color-success); font-weight: bold;">₱845,200</p>
+            <p class="text-muted">Ready for payout</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-body">
+            <h3>⏳ Pending Verification</h3>
+            <p style="font-size: 2em; color: var(--color-warning); font-weight: bold;">₱142,300</p>
+            <p class="text-muted">Awaiting review</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-body">
+            <h3>📊 Total Sales (This Month)</h3>
+            <p style="font-size: 2em; color: #8E44AD; font-weight: bold;">12</p>
+            <p class="text-muted">Closed deals</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============================================
+           Filters & Search
+           ============================================ -->
+      <div class="card mb-lg">
+        <div class="card-body">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="agent-filter">Filter by Agent</label>
+              <select id="agent-filter">
+                <option value="">All Agents</option>
+                <option value="AG-101">AG-101: Agent Rodriguez</option>
+                <option value="AG-102">AG-102: Agent Garcia</option>
+                <option value="AG-103">AG-103: Agent Santos</option>
+                <option value="AG-104">AG-104: Agent Reyes</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="status-filter">Filter by Status</label>
+              <select id="status-filter">
+                <option value="">All Status</option>
+                <option value="pending">Pending Verification</option>
+                <option value="verified">Verified</option>
+                <option value="approved">Approved</option>
+                <option value="paid">Paid</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="date-filter">Date Range</label>
+              <input type="date" id="date-filter">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============================================
+           Commission Records Table
+           ERD Fields: CommissionID, AgentID, PropertyID,
+           SaleAmount, CommissionRate, CommissionStatus
+           ============================================ -->
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Commission ID</th>
+              <th>Agent</th>
+              <th>Property</th>
+              <th>Sale Amount</th>
+              <th>Rate</th>
+              <th>Commission</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- Sample Commission Records -->
+            <tr>
+              <td><strong>COM-0512</strong></td>
+              <td>AG-102: Agent Garcia</td>
+              <td>PROP-001 (123 Main Street)</td>
+              <td>₱3,500,000</td>
+              <td>3%</td>
+              <td><strong>₱105,000</strong></td>
+              <td><span class="badge badge-success">Approved</span></td>
+              <td class="btn-group">
+                <a href="commission-verification.html?id=COM-0512" class="btn btn-primary btn-small">View</a>
+                <a href="earnings-breakdown.html?id=AG-102" class="btn btn-outline btn-small">Agent</a>
+              </td>
+            </tr>
+
+            <tr>
+              <td><strong>COM-0513</strong></td>
+              <td>AG-101: Agent Rodriguez</td>
+              <td>PROP-004 (321 Business Plaza)</td>
+              <td>₱8,500,000</td>
+              <td>2.5%</td>
+              <td><strong>₱212,500</strong></td>
+              <td><span class="badge badge-success">Approved</span></td>
+              <td class="btn-group">
+                <a href="commission-verification.html?id=COM-0513" class="btn btn-primary btn-small">View</a>
+                <a href="earnings-breakdown.html?id=AG-101" class="btn btn-outline btn-small">Agent</a>
+              </td>
+            </tr>
+
+            <tr>
+              <td><strong>COM-0514</strong></td>
+              <td>AG-103: Agent Santos</td>
+              <td>PROP-003 (789 Bayside Lot)</td>
+              <td>₱1,800,000</td>
+              <td>3%</td>
+              <td><strong>₱54,000</strong></td>
+              <td><span class="badge badge-pending">Pending Verification</span></td>
+              <td class="btn-group">
+                <a href="commission-verification.html?id=COM-0514" class="btn btn-primary btn-small">Verify</a>
+                <a href="earnings-breakdown.html?id=AG-103" class="btn btn-outline btn-small">Agent</a>
+              </td>
+            </tr>
+
+            <tr>
+              <td><strong>COM-0515</strong></td>
+              <td>AG-104: Agent Reyes</td>
+              <td>PROP-005 (654 Residential Enclave)</td>
+              <td>₱5,200,000</td>
+              <td>3%</td>
+              <td><strong>₱156,000</strong></td>
+              <td><span class="badge badge-success">Approved</span></td>
+              <td class="btn-group">
+                <a href="commission-verification.html?id=COM-0515" class="btn btn-primary btn-small">View</a>
+                <a href="earnings-breakdown.html?id=AG-104" class="btn btn-outline btn-small">Agent</a>
+              </td>
+            </tr>
+
+            <tr>
+              <td><strong>COM-0516</strong></td>
+              <td>AG-102: Agent Garcia</td>
+              <td>PROP-002 (456 Park Avenue)</td>
+              <td>₱2,250,000</td>
+              <td>3.5%</td>
+              <td><strong>₱78,750</strong></td>
+              <td><span class="badge badge-pending">Pending Verification</span></td>
+              <td class="btn-group">
+                <a href="commission-verification.html?id=COM-0516" class="btn btn-primary btn-small">Verify</a>
+                <a href="earnings-breakdown.html?id=AG-102" class="btn btn-outline btn-small">Agent</a>
+              </td>
+            </tr>
+
+            <tr>
+              <td><strong>COM-0517</strong></td>
+              <td>AG-101: Agent Rodriguez</td>
+              <td>PROP-001 (123 Main Street)</td>
+              <td>₱3,800,000</td>
+              <td>3%</td>
+              <td><strong>₱114,000</strong></td>
+              <td><span class="badge badge-success">Approved</span></td>
+              <td class="btn-group">
+                <a href="commission-verification.html?id=COM-0517" class="btn btn-primary btn-small">View</a>
+                <a href="earnings-breakdown.html?id=AG-101" class="btn btn-outline btn-small">Agent</a>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- ============================================
+           Pagination
+           ============================================ -->
+      <div class="text-center mt-lg mb-lg">
+        <button class="btn btn-outline btn-small">← Previous</button>
+        <span class="mx-sm">Page 1 of 8</span>
+        <button class="btn btn-outline btn-small">Next →</button>
+      </div>
+    </section>
+
+    <!-- ============================================
+         Agent Summary Cards
+         Quick view of each agent's performance
+         ============================================ -->
+    <section>
+      <h2>Agent Performance Summary</h2>
+      <div class="grid">
+        <div class="card">
+          <div class="card-header">
+            <h3>Agent Rodriguez</h3>
+            <p class="text-muted">AG-101</p>
+          </div>
+          <div class="card-body">
+            <div style="display: flex; justify-content: space-between; margin-bottom: var(--spacing-sm); padding-bottom: var(--spacing-sm); border-bottom: 1px solid var(--color-light);">
+              <span class="text-muted">This Month Sales:</span>
+              <strong>3</strong>
+            </div>
+            <div style="display: flex; justify-content: space-between; margin-bottom: var(--spacing-sm); padding-bottom: var(--spacing-sm); border-bottom: 1px solid var(--color-light);">
+              <span class="text-muted">Commission Earned:</span>
+              <strong style="color: var(--color-success);">₱440,500</strong>
+            </div>
+            <div>
+              <span class="text-muted">Status:</span>
+              <span class="badge badge-success">Active</span>
+            </div>
+          </div>
+          <div class="card-footer">
+            <a href="earnings-breakdown.html?id=AG-101" class="btn btn-primary btn-small">View Details</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h3>Agent Garcia</h3>
+            <p class="text-muted">AG-102</p>
+          </div>
+          <div class="card-body">
+            <div style="display: flex; justify-content: space-between; margin-bottom: var(--spacing-sm); padding-bottom: var(--spacing-sm); border-bottom: 1px solid var(--color-light);">
+              <span class="text-muted">This Month Sales:</span>
+              <strong>2</strong>
+            </div>
+            <div style="display: flex; justify-content: space-between; margin-bottom: var(--spacing-sm); padding-bottom: var(--spacing-sm); border-bottom: 1px solid var(--color-light);">
+              <span class="text-muted">Commission Earned:</span>
+              <strong style="color: var(--color-success);">₱252,000</strong>
+            </div>
+            <div>
+              <span class="text-muted">Status:</span>
+              <span class="badge badge-success">Active</span>
+            </div>
+          </div>
+          <div class="card-footer">
+            <a href="earnings-breakdown.html?id=AG-102" class="btn btn-primary btn-small">View Details</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h3>Agent Santos</h3>
+            <p class="text-muted">AG-103</p>
+          </div>
+          <div class="card-body">
+            <div style="display: flex; justify-content: space-between; margin-bottom: var(--spacing-sm); padding-bottom: var(--spacing-sm); border-bottom: 1px solid var(--color-light);">
+              <span class="text-muted">This Month Sales:</span>
+              <strong>1</strong>
+            </div>
+            <div style="display: flex; justify-content: space-between; margin-bottom: var(--spacing-sm); padding-bottom: var(--spacing-sm); border-bottom: 1px solid var(--color-light);">
+              <span class="text-muted">Commission Earned:</span>
+              <strong style="color: var(--color-warning);">₱54,000</strong>
+            </div>
+            <div>
+              <span class="text-muted">Status:</span>
+              <span class="badge badge-pending">Pending</span>
+            </div>
+          </div>
+          <div class="card-footer">
+            <a href="earnings-breakdown.html?id=AG-103" class="btn btn-primary btn-small">View Details</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h3>Agent Reyes</h3>
+            <p class="text-muted">AG-104</p>
+          </div>
+          <div class="card-body">
+            <div style="display: flex; justify-content: space-between; margin-bottom: var(--spacing-sm); padding-bottom: var(--spacing-sm); border-bottom: 1px solid var(--color-light);">
+              <span class="text-muted">This Month Sales:</span>
+              <strong>1</strong>
+            </div>
+            <div style="display: flex; justify-content: space-between; margin-bottom: var(--spacing-sm); padding-bottom: var(--spacing-sm); border-bottom: 1px solid var(--color-light);">
+              <span class="text-muted">Commission Earned:</span>
+              <strong style="color: var(--color-success);">₱156,000</strong>
+            </div>
+            <div>
+              <span class="text-muted">Status:</span>
+              <span class="badge badge-success">Active</span>
+            </div>
+          </div>
+          <div class="card-footer">
+            <a href="earnings-breakdown.html?id=AG-104" class="btn btn-primary btn-small">View Details</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============================================
+       Footer
+       ============================================ -->
+  <footer>
+    <div class="footer-content">
+      <p>&copy; 2024 Real Estate Agency Management System | Subsystem 3: Agent Commission</p>
+    </div>
+  </footer>
+</body>
+</html>

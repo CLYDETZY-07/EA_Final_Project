@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Matching Results | Real Estate Agency</title>
+  <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+  <!-- ============================================
+       Header & Navigation
+       ============================================ -->
+  <header>
+    <div class="header-container">
+      <div class="logo">Real Estate Agency Management System</div>
+      <nav>
+        <ul>
+          <li><a href="../property-listing/property-list.html">Property Listing</a></li>
+          <li><a href="inquiry-dashboard.html" class="active">Client Inquiry</a></li>
+          <li><a href="../agent-commission/commission-summary.html">Agent Commission</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ============================================
+       Main Content
+       Matching Results - BPMN Step 2
+       Shows properties matched to client inquiry
+       ============================================ -->
+  <main>
+    <section>
+      <div class="section-header">
+        <h1>Matched Properties</h1>
+        <div class="btn-group">
+          <a href="inquiry-dashboard.html" class="btn btn-outline">← Back to Dashboard</a>
+          <a href="client-details.html?id=CLI-201" class="btn btn-outline">Client Profile</a>
+        </div>
+      </div>
+
+      <!-- ============================================
+           Inquiry Information
+           Summary of client and their criteria
+           ============================================ -->
+      <div class="card mb-lg">
+        <div class="card-header">
+          <h2>Inquiry Information</h2>
+        </div>
+        <div class="card-body">
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--spacing-lg);">
+            <div>
+              <div style="margin-bottom: var(--spacing-md);">
+                <p class="text-muted">Inquiry ID</p>
+                <p><strong>INQ-0845</strong></p>
+              </div>
+              <div style="margin-bottom: var(--spacing-md);">
+                <p class="text-muted">Client Name</p>
+                <p><strong>John Doe</strong></p>
+              </div>
+              <div>
+                <p class="text-muted">Email</p>
+                <p><strong>john.doe@email.com</strong></p>
+              </div>
+            </div>
+            <div>
+              <div style="margin-bottom: var(--spacing-md);">
+                <p class="text-muted">Budget Range</p>
+                <p><strong>₱2,000,000 - ₱4,000,000</strong></p>
+              </div>
+              <div style="margin-bottom: var(--spacing-md);">
+                <p class="text-muted">Preferred Type</p>
+                <p><strong>House</strong></p>
+              </div>
+              <div>
+                <p class="text-muted">Location</p>
+                <p><strong>Metro Manila</strong></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============================================
+           Alert: Matching Complete
+           BPMN: Inquiry is now matched, ready to forward to agent
+           ============================================ -->
+      <div class="alert alert-success">
+        <strong>✓ Matching Complete:</strong> 3 properties found matching the client's criteria.
+        Click <strong>"Forward to Agent"</strong> to proceed with BPMN workflow.
+      </div>
+
+      <!-- ============================================
+           Matched Properties Grid
+           Display all matching properties with scoring
+           ERD Relationship: Many Properties match One Inquiry
+           ============================================ -->
+      <div class="grid mb-lg">
+        <!-- Match 1: High Score -->
+        <div class="card">
+          <div class="card-header" style="background-color: var(--color-lighter); padding: var(--spacing-md); border-radius: 4px 4px 0 0; border: none;">
+            <div style="display: flex; justify-content: space-between; align-items: start;">
+              <div>
+                <p class="text-muted" style="font-size: 12px;">PROPERTY ID</p>
+                <h3>PROP-001</h3>
+              </div>
+              <div style="text-align: right;">
+                <p class="text-muted" style="font-size: 12px;">MATCH SCORE</p>
+                <p style="font-size: 24px; color: var(--color-success); font-weight: bold;">95%</p>
+              </div>
+            </div>
+          </div>
+          <div class="card-body">
+            <p><strong>123 Main Street, Metro Manila</strong></p>
+            <p class="text-muted">House | 250 m² | 3 Bed, 2 Bath</p>
+
+            <div style="margin: var(--spacing-md) 0; padding: var(--spacing-md); background-color: var(--color-lighter); border-radius: 4px;">
+              <p style="font-size: 20px; color: var(--color-accent); font-weight: bold;">₱3,500,000</p>
+              <p class="text-muted" style="font-size: 12px;">Within budget range</p>
+            </div>
+
+            <div style="border-top: 1px solid var(--color-light); padding-top: var(--spacing-md);">
+              <p class="text-muted" style="font-size: 12px; margin-bottom: var(--spacing-sm);">Why this match:</p>
+              <ul style="margin-left: var(--spacing-md); color: var(--color-text-light);">
+                <li>✓ Preferred type: House</li>
+                <li>✓ Within budget</li>
+                <li>✓ Preferred location: Metro Manila</li>
+                <li>✓ Meets bedroom requirement</li>
+              </ul>
+            </div>
+          </div>
+          <div class="card-footer">
+            <a href="../property-listing/property-details.html?id=PROP-001" class="btn btn-primary btn-small">View Details</a>
+            <button class="btn btn-secondary btn-small">Select</button>
+          </div>
+        </div>
+
+        <!-- Match 2: Medium-High Score -->
+        <div class="card">
+          <div class="card-header" style="background-color: var(--color-lighter); padding: var(--spacing-md); border-radius: 4px 4px 0 0; border: none;">
+            <div style="display: flex; justify-content: space-between; align-items: start;">
+              <div>
+                <p class="text-muted" style="font-size: 12px;">PROPERTY ID</p>
+                <h3>PROP-004</h3>
+              </div>
+              <div style="text-align: right;">
+                <p class="text-muted" style="font-size: 12px;">MATCH SCORE</p>
+                <p style="font-size: 24px; color: var(--color-warning); font-weight: bold;">78%</p>
+              </div>
+            </div>
+          </div>
+          <div class="card-body">
+            <p><strong>654 Residential Enclave, BGC</strong></p>
+            <p class="text-muted">House | 280 m² | 4 Bed, 3 Bath</p>
+
+            <div style="margin: var(--spacing-md) 0; padding: var(--spacing-md); background-color: var(--color-lighter); border-radius: 4px;">
+              <p style="font-size: 20px; color: var(--color-accent); font-weight: bold;">₱5,200,000</p>
+              <p class="text-muted" style="font-size: 12px;">Slightly above budget</p>
+            </div>
+
+            <div style="border-top: 1px solid var(--color-light); padding-top: var(--spacing-md);">
+              <p class="text-muted" style="font-size: 12px; margin-bottom: var(--spacing-sm);">Why this match:</p>
+              <ul style="margin-left: var(--spacing-md); color: var(--color-text-light);">
+                <li>✓ Preferred type: House</li>
+                <li>⚠ Above budget by 30%</li>
+                <li>✓ Premium location: BGC</li>
+                <li>✓ Exceeds bedroom requirement</li>
+              </ul>
+            </div>
+          </div>
+          <div class="card-footer">
+            <a href="../property-listing/property-details.html?id=PROP-004" class="btn btn-primary btn-small">View Details</a>
+            <button class="btn btn-secondary btn-small">Select</button>
+          </div>
+        </div>
+
+        <!-- Match 3: Medium Score -->
+        <div class="card">
+          <div class="card-header" style="background-color: var(--color-lighter); padding: var(--spacing-md); border-radius: 4px 4px 0 0; border: none;">
+            <div style="display: flex; justify-content: space-between; align-items: start;">
+              <div>
+                <p class="text-muted" style="font-size: 12px;">PROPERTY ID</p>
+                <h3>PROP-002</h3>
+              </div>
+              <div style="text-align: right;">
+                <p class="text-muted" style="font-size: 12px;">MATCH SCORE</p>
+                <p style="font-size: 24px; color: var(--color-warning); font-weight: bold;">62%</p>
+              </div>
+            </div>
+          </div>
+          <div class="card-body">
+            <p><strong>456 Park Avenue, Cebu City</strong></p>
+            <p class="text-muted">Condo | 120 m² | 2 Bed, 1 Bath</p>
+
+            <div style="margin: var(--spacing-md) 0; padding: var(--spacing-md); background-color: var(--color-lighter); border-radius: 4px;">
+              <p style="font-size: 20px; color: var(--color-accent); font-weight: bold;">₱2,250,000</p>
+              <p class="text-muted" style="font-size: 12px;">Within budget range</p>
+            </div>
+
+            <div style="border-top: 1px solid var(--color-light); padding-top: var(--spacing-md);">
+              <p class="text-muted" style="font-size: 12px; margin-bottom: var(--spacing-sm);">Why this match:</p>
+              <ul style="margin-left: var(--spacing-md); color: var(--color-text-light);">
+                <li>✗ Different type: Condo (preferred House)</li>
+                <li>✓ Within budget</li>
+                <li>✗ Different location: Cebu City</li>
+                <li>✗ Below bedroom requirement</li>
+              </ul>
+            </div>
+          </div>
+          <div class="card-footer">
+            <a href="../property-listing/property-details.html?id=PROP-002" class="btn btn-primary btn-small">View Details</a>
+            <button class="btn btn-secondary btn-small">Select</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============================================
+           Matching Summary & Next Steps
+           ============================================ -->
+      <div class="card mb-lg">
+        <div class="card-header">
+          <h3>Matching Summary & Next Steps</h3>
+        </div>
+        <div class="card-body">
+          <div style="margin-bottom: var(--spacing-lg);">
+            <h4>Properties Found: 3</h4>
+            <p class="text-muted">The matching algorithm has identified 3 properties that align with the client's criteria.</p>
+          </div>
+
+          <div style="background-color: var(--color-lighter); padding: var(--spacing-md); border-radius: 4px; margin-bottom: var(--spacing-lg);">
+            <h4 style="margin-bottom: var(--spacing-sm);">Matching Criteria Used:</h4>
+            <ul style="color: var(--color-text-light); margin-left: var(--spacing-md);">
+              <li>Property Type: House (Primary), Condo, Lot (Secondary)</li>
+              <li>Budget Range: ₱2,000,000 - ₱4,000,000 (±30% threshold)</li>
+              <li>Location: Metro Manila (Preferred), nearby areas (Secondary)</li>
+              <li>Specifications: 3+ Bedrooms, 2+ Bathrooms</li>
+            </ul>
+          </div>
+
+          <h4>BPMN Next Step: Forward to Agent</h4>
+          <p class="text-muted">
+            Once you forward this inquiry to an agent, the matched properties will be sent to the agent
+            who will contact the client to schedule property viewings and complete the transaction workflow.
+          </p>
+        </div>
+      </div>
+
+      <!-- ============================================
+           Agent Assignment
+           Select agent to forward inquiry to
+           BPMN: Step 3 - Forward to Agent
+           ============================================ -->
+      <div class="card">
+        <div class="card-header">
+          <h3>Forward to Agent</h3>
+          <p class="text-muted">BPMN Step 3: Send inquiry and matched properties to assigned agent</p>
+        </div>
+        <div class="card-body">
+          <form>
+            <div class="form-group">
+              <label for="agent-select">Select Agent to Forward Inquiry *</label>
+              <select id="agent-select" required>
+                <option value="">-- Select Agent --</option>
+                <option value="AG-101">AG-101: Agent Rodriguez (specializes in residential)</option>
+                <option value="AG-102">AG-102: Agent Garcia (covers Metro Manila area)</option>
+                <option value="AG-103">AG-103: Agent Santos (high conversion rate)</option>
+                <option value="AG-104">AG-104: Agent Reyes (available now)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="selected-properties">Properties to Include</label>
+              <div style="display: flex; flex-wrap: wrap; gap: var(--spacing-md);">
+                <label style="display: flex; align-items: center; gap: var(--spacing-xs);">
+                  <input type="checkbox" value="PROP-001" checked> PROP-001 (95% match)
+                </label>
+                <label style="display: flex; align-items: center; gap: var(--spacing-xs);">
+                  <input type="checkbox" value="PROP-004" checked> PROP-004 (78% match)
+                </label>
+                <label style="display: flex; align-items: center; gap: var(--spacing-xs);">
+                  <input type="checkbox" value="PROP-002"> PROP-002 (62% match)
+                </label>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="agent-notes">Notes for Agent</label>
+              <textarea id="agent-notes" placeholder="Add any special instructions or notes for the agent..."></textarea>
+            </div>
+          </form>
+        </div>
+        <div class="card-footer">
+          <a href="inquiry-dashboard.html" class="btn btn-outline">Cancel</a>
+          <button class="btn btn-primary">Forward to Agent & Close Matching</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============================================
+       Footer
+       ============================================ -->
+  <footer>
+    <div class="footer-content">
+      <p>&copy; 2024 Real Estate Agency Management System | Subsystem 2: Client Inquiry</p>
+    </div>
+  </footer>
+</body>
+</html>

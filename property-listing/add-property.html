@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Add New Property | Real Estate Agency</title>
+  <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+  <!-- ============================================
+       Header & Navigation
+       ============================================ -->
+  <header>
+    <div class="header-container">
+      <div class="logo">Real Estate Agency Management System</div>
+      <nav>
+        <ul>
+          <li><a href="property-list.html" class="active">Property Listing</a></li>
+          <li><a href="../client-inquiry/inquiry-dashboard.html">Client Inquiry</a></li>
+          <li><a href="../agent-commission/commission-summary.html">Agent Commission</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ============================================
+       Main Content
+       New Property Submission Form
+       ============================================ -->
+  <main>
+    <section>
+      <div class="section-header">
+        <h1>Add New Property</h1>
+        <a href="property-list.html" class="btn btn-outline">← Back to Listing</a>
+      </div>
+
+      <!-- ============================================
+           Property Information Form
+           Corresponds to BPMN: Staff receive and encode property data
+           ERD Fields: PropertyID (auto), OwnerID, Address, Type, 
+           Price, AvailabilityStatus, ComplianceDocuments
+           ============================================ -->
+      <form>
+        <!-- Alert: BPMN Workflow Stage -->
+        <div class="alert alert-info">
+          <strong>ℹ️ BPMN Workflow:</strong> This form is the first step in the Property Listing workflow.
+          After submission, properties enter the verification stage for staff review.
+        </div>
+
+        <!-- ============================================
+             Section 1: Basic Property Information
+             ============================================ -->
+        <div class="card">
+          <div class="card-header">
+            <h2>Property Information</h2>
+            <p class="text-muted">Core property details from the ERD schema</p>
+          </div>
+          <div class="card-body">
+            <!-- PropertyID: Auto-generated, read-only -->
+            <div class="form-row">
+              <div class="form-group">
+                <label for="property-id">Property ID</label>
+                <input type="text" id="property-id" value="PROP-006" readonly>
+                <p class="text-muted" style="font-size: 12px;">Auto-generated</p>
+              </div>
+              <div class="form-group">
+                <label for="property-type">Property Type *</label>
+                <select id="property-type" required>
+                  <option value="">-- Select Type --</option>
+                  <option value="house">House</option>
+                  <option value="condo">Condo</option>
+                  <option value="lot">Lot</option>
+                  <option value="commercial">Commercial</option>
+                  <option value="apartment">Apartment</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Address Information -->
+            <div class="form-group">
+              <label for="address">Street Address *</label>
+              <input type="text" id="address" placeholder="123 Main Street" required>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="city">City *</label>
+                <input type="text" id="city" placeholder="Manila" required>
+              </div>
+              <div class="form-group">
+                <label for="province">Province *</label>
+                <input type="text" id="province" placeholder="Metro Manila" required>
+              </div>
+              <div class="form-group">
+                <label for="postal">Postal Code *</label>
+                <input type="text" id="postal" placeholder="1000" required>
+              </div>
+            </div>
+
+            <!-- Price Information -->
+            <div class="form-row">
+              <div class="form-group">
+                <label for="price">Asking Price (₱) *</label>
+                <input type="number" id="price" placeholder="2500000" min="0" required>
+              </div>
+              <div class="form-group">
+                <label for="area">Land Area (m²) *</label>
+                <input type="number" id="area" placeholder="250" min="0" required>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ============================================
+             Section 2: Owner Information
+             One-to-Many relationship: Owner has Many Properties
+             ============================================ -->
+        <div class="card">
+          <div class="card-header">
+            <h2>Property Owner Information</h2>
+            <p class="text-muted">ERD Relationship: One Owner can have Many Properties</p>
+          </div>
+          <div class="card-body">
+            <!-- OwnerID: Foreign key reference -->
+            <div class="form-row">
+              <div class="form-group">
+                <label for="owner-id">Owner ID (Lookup) *</label>
+                <select id="owner-id" required>
+                  <option value="">-- Select Existing Owner --</option>
+                  <option value="OWN-101">OWN-101: Maria Santos</option>
+                  <option value="OWN-102">OWN-102: Juan Dela Cruz</option>
+                  <option value="OWN-103">OWN-103: Pedro Reyes</option>
+                  <option value="OWN-104">OWN-104: Rosa Garcia</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="owner-name">Owner Name *</label>
+                <input type="text" id="owner-name" placeholder="Full name" required>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="owner-email">Owner Email *</label>
+                <input type="email" id="owner-email" placeholder="owner@email.com" required>
+              </div>
+              <div class="form-group">
+                <label for="owner-phone">Owner Phone *</label>
+                <input type="tel" id="owner-phone" placeholder="+63 9XX XXXX XXXX" required>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ============================================
+             Section 3: Property Details
+             Additional property attributes
+             ============================================ -->
+        <div class="card">
+          <div class="card-header">
+            <h2>Property Details</h2>
+            <p class="text-muted">Additional specifications and amenities</p>
+          </div>
+          <div class="card-body">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="bedrooms">Number of Bedrooms</label>
+                <input type="number" id="bedrooms" min="0" value="3">
+              </div>
+              <div class="form-group">
+                <label for="bathrooms">Number of Bathrooms</label>
+                <input type="number" id="bathrooms" min="0" value="2">
+              </div>
+              <div class="form-group">
+                <label for="building-area">Building Area (m²)</label>
+                <input type="number" id="building-area" placeholder="150" min="0">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="description">Property Description</label>
+              <textarea id="description" placeholder="Detailed description of the property, features, and amenities..."></textarea>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="year-built">Year Built</label>
+                <input type="number" id="year-built" placeholder="2020" min="1900" max="2100">
+              </div>
+              <div class="form-group">
+                <label for="parking">Parking Spaces</label>
+                <input type="number" id="parking" min="0" value="1">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ============================================
+             Section 4: Availability & Status
+             AvailabilityStatus field from ERD
+             ============================================ -->
+        <div class="card">
+          <div class="card-header">
+            <h2>Availability Status</h2>
+            <p class="text-muted">BPMN: Properties start in "Pending Verification" status</p>
+          </div>
+          <div class="card-body">
+            <div class="form-group">
+              <label for="availability">Initial Status *</label>
+              <select id="availability" required>
+                <option value="pending" selected>Pending Verification</option>
+                <option value="available">Available</option>
+                <option value="occupied">Occupied</option>
+                <option value="under-review">Under Review</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="availability-date">Available Since</label>
+              <input type="date" id="availability-date">
+            </div>
+          </div>
+        </div>
+
+        <!-- ============================================
+             Section 5: Compliance Documents
+             ComplianceDocuments field - critical for verification
+             ============================================ -->
+        <div class="card">
+          <div class="card-header">
+            <h2>Compliance Documents</h2>
+            <p class="text-muted">BPMN Verification Step: Documents required for processing</p>
+          </div>
+          <div class="card-body">
+            <div class="alert alert-warning">
+              <strong>⚠️ Required for Verification:</strong> Specify which compliance documents are provided.
+              Missing documents will prevent property from being published.
+            </div>
+
+            <div class="form-row full">
+              <div class="form-group">
+                <label>
+                  <input type="checkbox"> Certificate of Title (OCT/TCT)
+                </label>
+              </div>
+            </div>
+
+            <div class="form-row full">
+              <div class="form-group">
+                <label>
+                  <input type="checkbox"> Proof of Ownership (Deed of Sale)
+                </label>
+              </div>
+            </div>
+
+            <div class="form-row full">
+              <div class="form-group">
+                <label>
+                  <input type="checkbox"> Tax Declaration (Real Property Tax)
+                </label>
+              </div>
+            </div>
+
+            <div class="form-row full">
+              <div class="form-group">
+                <label>
+                  <input type="checkbox"> Location Map / Survey Plan
+                </label>
+              </div>
+            </div>
+
+            <div class="form-row full">
+              <div class="form-group">
+                <label>
+                  <input type="checkbox"> Barangay Clearance
+                </label>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="compliance-notes">Compliance Notes</label>
+              <textarea id="compliance-notes" placeholder="Any additional notes about document status or pending items..."></textarea>
+            </div>
+          </div>
+        </div>
+
+        <!-- ============================================
+             Form Actions
+             Submit or Cancel
+             ============================================ -->
+        <div class="card">
+          <div class="card-footer">
+            <a href="property-list.html" class="btn btn-outline">Cancel</a>
+            <button type="submit" class="btn btn-primary">Submit Property for Verification</button>
+            <button type="reset" class="btn btn-secondary">Clear Form</button>
+          </div>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <!-- ============================================
+       Footer
+       ============================================ -->
+  <footer>
+    <div class="footer-content">
+      <p>&copy; 2024 Real Estate Agency Management System | Subsystem 1: Property Listing</p>
+    </div>
+  </footer>
+</body>
+</html>

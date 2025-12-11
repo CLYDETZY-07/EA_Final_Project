@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Commission Verification | Real Estate Agency</title>
+  <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+  <!-- ============================================
+       Header & Navigation
+       ============================================ -->
+  <header>
+    <div class="header-container">
+      <div class="logo">Real Estate Agency Management System</div>
+      <nav>
+        <ul>
+          <li><a href="../property-listing/property-list.html">Property Listing</a></li>
+          <li><a href="../client-inquiry/inquiry-dashboard.html">Client Inquiry</a></li>
+          <li><a href="commission-summary.html" class="active">Agent Commission</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ============================================
+       Main Content
+       Commission Verification Page
+       BPMN Step 2 & 3: Verify and Approve Commission
+       ============================================ -->
+  <main>
+    <section>
+      <div class="section-header">
+        <h1>Commission Verification</h1>
+        <div class="btn-group">
+          <a href="commission-summary.html" class="btn btn-outline">← Back to Summary</a>
+        </div>
+      </div>
+
+      <!-- ============================================
+           BPMN Status Alert
+           ============================================ -->
+      <div class="alert alert-warning">
+        <strong>⏳ BPMN Verification Stage:</strong> This commission is pending verification and approval.
+        Review all details and supporting documents before final approval and payment authorization.
+      </div>
+
+      <!-- ============================================
+           Commission Header Card
+           ============================================ -->
+      <div class="card mb-lg">
+        <div class="card-header">
+          <div style="display: flex; justify-content: space-between; align-items: start;">
+            <div>
+              <h2>Commission Record COM-0512</h2>
+              <p class="text-muted">Date Created: November 19, 2024</p>
+            </div>
+            <div style="text-align: right;">
+              <p style="font-size: 28px; color: var(--color-accent); font-weight: bold;">₱105,000</p>
+              <span class="badge badge-success">Approved</span>
+            </div>
+          </div>
+        </div>
+        <div class="card-body">
+          <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--spacing-md);">
+            <div>
+              <p class="text-muted" style="font-size: 12px;">AGENT</p>
+              <p><strong>AG-102: Agent Garcia</strong></p>
+            </div>
+            <div>
+              <p class="text-muted" style="font-size: 12px;">PROPERTY</p>
+              <p><strong>PROP-001</strong></p>
+            </div>
+            <div>
+              <p class="text-muted" style="font-size: 12px;">SALE AMOUNT</p>
+              <p><strong>₱3,500,000</strong></p>
+            </div>
+            <div>
+              <p class="text-muted" style="font-size: 12px;">COMMISSION RATE</p>
+              <p><strong>3%</strong></p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============================================
+           Two Column Layout
+           Left: Verification Details | Right: Approval Status
+           ============================================ -->
+      <div style="display: grid; grid-template-columns: 2fr 1fr; gap: var(--spacing-lg);">
+
+        <!-- ============================================
+             Left Column: Detailed Verification Info
+             ============================================ -->
+        <div>
+          <!-- Commission Calculation Details -->
+          <div class="card mb-lg">
+            <div class="card-header">
+              <h3>Commission Calculation Details</h3>
+              <p class="text-muted" style="font-size: 12px;">ERD Fields: SaleAmount × CommissionRate</p>
+            </div>
+            <div class="card-body">
+              <div style="background-color: var(--color-lighter); padding: var(--spacing-md); border-radius: 4px; margin-bottom: var(--spacing-md);">
+                <p style="margin-bottom: var(--spacing-xs);">
+                  <span class="text-muted">Sale Amount:</span>
+                  <strong>₱3,500,000</strong>
+                </p>
+                <p style="margin-bottom: var(--spacing-xs);">
+                  <span class="text-muted">Commission Rate:</span>
+                  <strong>3%</strong>
+                </p>
+                <p style="border-top: 1px solid var(--color-border); padding-top: var(--spacing-xs); margin-top: var(--spacing-xs);">
+                  <span class="text-muted">Base Commission:</span>
+                  <strong style="color: var(--color-accent); font-size: 18px;">₱105,000</strong>
+                </p>
+              </div>
+
+              <div style="margin-bottom: var(--spacing-md);">
+                <p><strong>Bonus:</strong> ₱0</p>
+              </div>
+              <div style="margin-bottom: var(--spacing-md);">
+                <p><strong>Deductions:</strong> ₱0</p>
+              </div>
+
+              <div style="background-color: var(--color-lighter); padding: var(--spacing-md); border-radius: 4px; border-left: 3px solid var(--color-success);">
+                <p class="text-muted" style="font-size: 12px; margin-bottom: var(--spacing-xs);">FINAL AMOUNT</p>
+                <p style="font-size: 24px; color: var(--color-success); font-weight: bold;">₱105,000</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Related Transaction Information -->
+          <div class="card mb-lg">
+            <div class="card-header">
+              <h3>Related Transaction Details</h3>
+              <p class="text-muted" style="font-size: 12px;">Links to Property Listing and Client Inquiry</p>
+            </div>
+            <div class="card-body">
+              <div style="margin-bottom: var(--spacing-md); padding-bottom: var(--spacing-md); border-bottom: 1px solid var(--color-light);">
+                <p class="text-muted" style="font-size: 12px;">PROPERTY ID</p>
+                <p><strong>PROP-001</strong></p>
+                <p class="text-muted">123 Main Street, Metro Manila | House | 250 m²</p>
+              </div>
+
+              <div style="margin-bottom: var(--spacing-md); padding-bottom: var(--spacing-md); border-bottom: 1px solid var(--color-light);">
+                <p class="text-muted" style="font-size: 12px;">CLIENT</p>
+                <p><strong>John Doe (CLI-201)</strong></p>
+                <p class="text-muted">john.doe@email.com | Related Inquiry: INQ-0845</p>
+              </div>
+
+              <div style="margin-bottom: var(--spacing-md); padding-bottom: var(--spacing-md); border-bottom: 1px solid var(--color-light);">
+                <p class="text-muted" style="font-size: 12px;">AGENT</p>
+                <p><strong>Agent Garcia (AG-102)</strong></p>
+                <p class="text-muted">garcia@agency.com | +63 917 333 4444</p>
+              </div>
+
+              <div>
+                <p class="text-muted" style="font-size: 12px;">SALE DATE</p>
+                <p><strong>November 15, 2024</strong></p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Verification Checklist -->
+          <div class="card">
+            <div class="card-header">
+              <h3>BPMN Verification Checklist</h3>
+            </div>
+            <div class="card-body">
+              <div style="background-color: var(--color-lighter); padding: var(--spacing-md); border-radius: 4px; margin-bottom: var(--spacing-md); display: flex; justify-content: space-between; align-items: center;">
+                <div>
+                  <p><strong>✓ Commission Calculation Verified</strong></p>
+                  <p class="text-muted">Calculation is correct: 3,500,000 × 3% = 105,000</p>
+                </div>
+                <span class="badge badge-success">Verified</span>
+              </div>
+
+              <div style="background-color: var(--color-lighter); padding: var(--spacing-md); border-radius: 4px; margin-bottom: var(--spacing-md); display: flex; justify-content: space-between; align-items: center;">
+                <div>
+                  <p><strong>✓ Agent Information Verified</strong></p>
+                  <p class="text-muted">Agent Garcia is active and eligible for commission</p>
+                </div>
+                <span class="badge badge-success">Verified</span>
+              </div>
+
+              <div style="background-color: var(--color-lighter); padding: var(--spacing-md); border-radius: 4px; margin-bottom: var(--spacing-md); display: flex; justify-content: space-between; align-items: center;">
+                <div>
+                  <p><strong>✓ Property Transaction Confirmed</strong></p>
+                  <p class="text-muted">Sale documents reviewed and authenticated</p>
+                </div>
+                <span class="badge badge-success">Verified</span>
+              </div>
+
+              <div style="background-color: var(--color-lighter); padding: var(--spacing-md); border-radius: 4px; display: flex; justify-content: space-between; align-items: center;">
+                <div>
+                  <p><strong>✓ Commission Policy Compliant</strong></p>
+                  <p class="text-muted">Commission rate and terms align with agency policy</p>
+                </div>
+                <span class="badge badge-success">Verified</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ============================================
+             Right Column: Approval Status & Actions
+             ============================================ -->
+        <div>
+          <!-- Current Status Card -->
+          <div class="card mb-lg">
+            <div class="card-header">
+              <h3>Approval Status</h3>
+            </div>
+            <div class="card-body">
+              <div style="background-color: var(--color-lighter); padding: var(--spacing-md); border-radius: 4px; margin-bottom: var(--spacing-md);">
+                <p class="text-muted" style="font-size: 12px;">CURRENT STATUS</p>
+                <p><span class="badge badge-success">Approved</span></p>
+              </div>
+
+              <div style="background-color: var(--color-lighter); padding: var(--spacing-md); border-radius: 4px; margin-bottom: var(--spacing-md);">
+                <p class="text-muted" style="font-size: 12px;">APPROVED BY</p>
+                <p><strong>Maria Santos</strong></p>
+                <p class="text-muted">Finance Manager</p>
+              </div>
+
+              <div style="background-color: var(--color-lighter); padding: var(--spacing-md); border-radius: 4px;">
+                <p class="text-muted" style="font-size: 12px;">APPROVAL DATE</p>
+                <p><strong>November 19, 2024</strong></p>
+                <p class="text-muted">14:32 PM</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Payment Status Card -->
+          <div class="card mb-lg">
+            <div class="card-header">
+              <h3>Payment Status</h3>
+            </div>
+            <div class="card-body">
+              <div style="background-color: var(--color-lighter); padding: var(--spacing-md); border-radius: 4px; margin-bottom: var(--spacing-md);">
+                <p class="text-muted" style="font-size: 12px;">PAYMENT STATUS</p>
+                <p><span class="badge badge-success">Paid</span></p>
+              </div>
+
+              <div style="background-color: var(--color-lighter); padding: var(--spacing-md); border-radius: 4px; margin-bottom: var(--spacing-md);">
+                <p class="text-muted" style="font-size: 12px;">PAYMENT METHOD</p>
+                <p><strong>Bank Transfer</strong></p>
+              </div>
+
+              <div style="background-color: var(--color-lighter); padding: var(--spacing-md); border-radius: 4px; margin-bottom: var(--spacing-md);">
+                <p class="text-muted" style="font-size: 12px;">PAYMENT DATE</p>
+                <p><strong>November 21, 2024</strong></p>
+              </div>
+
+              <div style="background-color: var(--color-lighter); padding: var(--spacing-md); border-radius: 4px;">
+                <p class="text-muted" style="font-size: 12px;">REFERENCE #</p>
+                <p><strong>BT-2024-COM-0512</strong></p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Verification Actions -->
+          <div class="card">
+            <div class="card-header">
+              <h3>Verification Actions</h3>
+            </div>
+            <div class="card-footer">
+              <button class="btn btn-success btn-small" disabled>✓ Approved</button>
+              <button class="btn btn-outline btn-small">Modify</button>
+              <button class="btn btn-danger btn-small">Reject</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============================================
+           Verification Notes
+           Staff comments throughout approval process
+           ============================================ -->
+      <div class="card mt-lg">
+        <div class="card-header">
+          <h3>Verification Notes & Audit Trail</h3>
+          <p class="text-muted">BPMN workflow history and approvals</p>
+        </div>
+        <div class="card-body">
+          <div style="border-left: 3px solid var(--color-accent); padding-left: var(--spacing-md); margin-bottom: var(--spacing-lg);">
+            <p><strong>Commission Created</strong></p>
+            <p class="text-muted">Created by: Admin User | Date: Nov 19, 2024 at 10:15 AM</p>
+            <p>Commission record created and submitted for verification</p>
+          </div>
+
+          <div style="border-left: 3px solid var(--color-warning); padding-left: var(--spacing-md); margin-bottom: var(--spacing-lg);">
+            <p><strong>Verification Initiated</strong></p>
+            <p class="text-muted">By: Juan Garcia, Finance Officer | Date: Nov 19, 2024 at 11:30 AM</p>
+            <p>Reviewed calculation and supporting documents. All items appear in order.</p>
+          </div>
+
+          <div style="border-left: 3px solid var(--color-success); padding-left: var(--spacing-md); margin-bottom: var(--spacing-lg);">
+            <p><strong>Commission Approved</strong></p>
+            <p class="text-muted">By: Maria Santos, Finance Manager | Date: Nov 19, 2024 at 2:45 PM</p>
+            <p>All verification checks passed. Approved for payment. Amount: ₱105,000</p>
+          </div>
+
+          <div style="border-left: 3px solid #8E44AD; padding-left: var(--spacing-md);">
+            <p><strong>Payment Processed</strong></p>
+            <p class="text-muted">By: Accounting Department | Date: Nov 21, 2024 at 9:00 AM</p>
+            <p>Payment transferred to Agent Garcia's registered bank account. Reference: BT-2024-COM-0512</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============================================
+           Add Verification Note
+           ============================================ -->
+      <div class="card mt-lg">
+        <div class="card-header">
+          <h3>Add Verification Note</h3>
+        </div>
+        <div class="card-body">
+          <form>
+            <div class="form-group">
+              <label for="note">Staff Note</label>
+              <textarea id="note" placeholder="Add any verification notes or comments..." rows="4"></textarea>
+            </div>
+            <div class="btn-group">
+              <button type="submit" class="btn btn-primary">Add Note</button>
+              <button type="reset" class="btn btn-outline">Clear</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============================================
+       Footer
+       ============================================ -->
+  <footer>
+    <div class="footer-content">
+      <p>&copy; 2024 Real Estate Agency Management System | Subsystem 3: Agent Commission</p>
+    </div>
+  </footer>
+</body>
+</html>

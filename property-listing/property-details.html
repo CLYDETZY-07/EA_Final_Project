@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Property Details | Real Estate Agency</title>
+  <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+  <!-- ============================================
+       Header & Navigation
+       ============================================ -->
+  <header>
+    <div class="header-container">
+      <div class="logo">Real Estate Agency Management System</div>
+      <nav>
+        <ul>
+          <li><a href="property-list.html" class="active">Property Listing</a></li>
+          <li><a href="../client-inquiry/inquiry-dashboard.html">Client Inquiry</a></li>
+          <li><a href="../agent-commission/commission-summary.html">Agent Commission</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ============================================
+       Main Content
+       Property Details View
+       ============================================ -->
+  <main>
+    <section>
+      <div class="section-header">
+        <h1>Property Details</h1>
+        <div class="btn-group">
+          <a href="property-list.html" class="btn btn-outline">← Back to Listing</a>
+          <a href="property-list.html" class="btn btn-primary">Edit Property</a>
+        </div>
+      </div>
+
+      <!-- ============================================
+           Property Header Card
+           Quick view of key information
+           ============================================ -->
+      <div class="card mb-lg">
+        <div class="card-header">
+          <div style="display: flex; justify-content: space-between; align-items: start;">
+            <div>
+              <h2>123 Main Street, Metro Manila</h2>
+              <p class="text-muted">Property ID: <strong>PROP-001</strong></p>
+            </div>
+            <div style="text-align: right;">
+              <p style="font-size: 28px; color: var(--color-accent); font-weight: bold;">₱3,500,000</p>
+              <span class="badge badge-success">Available</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card-body">
+          <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px;">
+            <div>
+              <p class="text-muted" style="font-size: 12px;">Property Type</p>
+              <p><strong>House</strong></p>
+            </div>
+            <div>
+              <p class="text-muted" style="font-size: 12px;">Land Area</p>
+              <p><strong>250 m²</strong></p>
+            </div>
+            <div>
+              <p class="text-muted" style="font-size: 12px;">Building Area</p>
+              <p><strong>180 m²</strong></p>
+            </div>
+            <div>
+              <p class="text-muted" style="font-size: 12px;">Year Built</p>
+              <p><strong>2015</strong></p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============================================
+           Property Information Grid
+           Two-column layout for comprehensive details
+           ============================================ -->
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--spacing-lg);">
+
+        <!-- ============================================
+             Left Column: Core Property Data
+             ============================================ -->
+        <div>
+          <!-- Basic Information Card -->
+          <div class="card mb-lg">
+            <div class="card-header">
+              <h3>Basic Information</h3>
+            </div>
+            <div class="card-body">
+              <div style="display: flex; justify-content: space-between; padding-bottom: var(--spacing-md); border-bottom: 1px solid var(--color-light);">
+                <span class="text-muted">Address:</span>
+                <span><strong>123 Main Street, Metro Manila</strong></span>
+              </div>
+              <div style="display: flex; justify-content: space-between; padding: var(--spacing-md) 0; border-bottom: 1px solid var(--color-light);">
+                <span class="text-muted">Property ID:</span>
+                <span><strong>PROP-001</strong></span>
+              </div>
+              <div style="display: flex; justify-content: space-between; padding: var(--spacing-md) 0; border-bottom: 1px solid var(--color-light);">
+                <span class="text-muted">Type:</span>
+                <span><strong>House</strong></span>
+              </div>
+              <div style="display: flex; justify-content: space-between; padding: var(--spacing-md) 0; border-bottom: 1px solid var(--color-light);">
+                <span class="text-muted">Price:</span>
+                <span><strong style="color: var(--color-accent);">₱3,500,000</strong></span>
+              </div>
+              <div style="display: flex; justify-content: space-between; padding: var(--spacing-md) 0;">
+                <span class="text-muted">Status:</span>
+                <span><span class="badge badge-success">Available</span></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Property Specifications Card -->
+          <div class="card mb-lg">
+            <div class="card-header">
+              <h3>Specifications</h3>
+            </div>
+            <div class="card-body">
+              <div style="display: flex; justify-content: space-between; padding-bottom: var(--spacing-md); border-bottom: 1px solid var(--color-light);">
+                <span class="text-muted">Bedrooms:</span>
+                <span><strong>3</strong></span>
+              </div>
+              <div style="display: flex; justify-content: space-between; padding: var(--spacing-md) 0; border-bottom: 1px solid var(--color-light);">
+                <span class="text-muted">Bathrooms:</span>
+                <span><strong>2</strong></span>
+              </div>
+              <div style="display: flex; justify-content: space-between; padding: var(--spacing-md) 0; border-bottom: 1px solid var(--color-light);">
+                <span class="text-muted">Land Area:</span>
+                <span><strong>250 m²</strong></span>
+              </div>
+              <div style="display: flex; justify-content: space-between; padding: var(--spacing-md) 0; border-bottom: 1px solid var(--color-light);">
+                <span class="text-muted">Building Area:</span>
+                <span><strong>180 m²</strong></span>
+              </div>
+              <div style="display: flex; justify-content: space-between; padding: var(--spacing-md) 0;">
+                <span class="text-muted">Parking Spaces:</span>
+                <span><strong>2</strong></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ============================================
+             Right Column: Owner & Status Information
+             Relationship: Property belongs to One Owner
+             ============================================ -->
+        <div>
+          <!-- Owner Information Card (ERD: One-to-Many) -->
+          <div class="card mb-lg">
+            <div class="card-header">
+              <h3>Owner Information</h3>
+              <p class="text-muted" style="font-size: 12px;">ERD Relationship: Property → Owner (Many-to-One)</p>
+            </div>
+            <div class="card-body">
+              <div style="display: flex; justify-content: space-between; padding-bottom: var(--spacing-md); border-bottom: 1px solid var(--color-light);">
+                <span class="text-muted">Owner ID:</span>
+                <span><strong>OWN-101</strong></span>
+              </div>
+              <div style="display: flex; justify-content: space-between; padding: var(--spacing-md) 0; border-bottom: 1px solid var(--color-light);">
+                <span class="text-muted">Owner Name:</span>
+                <span><strong>Maria Santos</strong></span>
+              </div>
+              <div style="display: flex; justify-content: space-between; padding: var(--spacing-md) 0; border-bottom: 1px solid var(--color-light);">
+                <span class="text-muted">Email:</span>
+                <span><strong>maria.santos@email.com</strong></span>
+              </div>
+              <div style="display: flex; justify-content: space-between; padding: var(--spacing-md) 0;">
+                <span class="text-muted">Phone:</span>
+                <span><strong>+63 917 XXX XXXX</strong></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Compliance & Verification Status -->
+          <div class="card mb-lg">
+            <div class="card-header">
+              <h3>Compliance Status</h3>
+              <p class="text-muted" style="font-size: 12px;">BPMN Verification: Document checklist</p>
+            </div>
+            <div class="card-body">
+              <div style="padding-bottom: var(--spacing-md); border-bottom: 1px solid var(--color-light);">
+                <p><strong>✓ Certificate of Title (OCT/TCT)</strong></p>
+                <p class="text-muted" style="font-size: 12px;">Verified - Valid</p>
+              </div>
+              <div style="padding: var(--spacing-md) 0; border-bottom: 1px solid var(--color-light);">
+                <p><strong>✓ Proof of Ownership (Deed of Sale)</strong></p>
+                <p class="text-muted" style="font-size: 12px;">Verified - Valid</p>
+              </div>
+              <div style="padding: var(--spacing-md) 0; border-bottom: 1px solid var(--color-light);">
+                <p><strong>✓ Tax Declaration</strong></p>
+                <p class="text-muted" style="font-size: 12px;">Verified - Updated 2024</p>
+              </div>
+              <div style="padding: var(--spacing-md) 0; border-bottom: 1px solid var(--color-light);">
+                <p><strong>✓ Location Map / Survey Plan</strong></p>
+                <p class="text-muted" style="font-size: 12px;">Verified - Complete</p>
+              </div>
+              <div style="padding: var(--spacing-md) 0;">
+                <p><strong>✓ Barangay Clearance</strong></p>
+                <p class="text-muted" style="font-size: 12px;">Verified - Current</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============================================
+           Description Section
+           ============================================ -->
+      <div class="card mb-lg">
+        <div class="card-header">
+          <h3>Property Description</h3>
+        </div>
+        <div class="card-body">
+          <p>
+            This is a beautiful residential house located in the heart of Metro Manila's prestigious neighborhood.
+            Built in 2015, this property features modern architecture with excellent natural lighting and ventilation.
+            The spacious living areas are perfect for families. The house includes a well-maintained garden and
+            secure gated entrance. Close proximity to schools, shopping centers, and major highways makes this
+            an ideal choice for both families and investors.
+          </p>
+        </div>
+      </div>
+
+      <!-- ============================================
+           Related Inquiries
+           Shows which clients have inquired about this property
+           Links to Client Inquiry System
+           ============================================ -->
+      <div class="card mb-lg">
+        <div class="card-header">
+          <h3>Recent Inquiries for This Property</h3>
+          <p class="text-muted" style="font-size: 12px;">From Client Inquiry System (Relationship: Property ← Many Inquiries)</p>
+        </div>
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Inquiry ID</th>
+                <th>Client Name</th>
+                <th>Contact</th>
+                <th>Date</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>INQ-0845</td>
+                <td>John Doe</td>
+                <td>john.doe@email.com</td>
+                <td>Nov 20, 2024</td>
+                <td><span class="badge badge-success">Matched</span></td>
+                <td><a href="../client-inquiry/inquiry-dashboard.html" class="btn btn-primary btn-small">View</a></td>
+              </tr>
+              <tr>
+                <td>INQ-0823</td>
+                <td>Jane Smith</td>
+                <td>jane.smith@email.com</td>
+                <td>Nov 18, 2024</td>
+                <td><span class="badge badge-warning">Processing</span></td>
+                <td><a href="../client-inquiry/inquiry-dashboard.html" class="btn btn-primary btn-small">View</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ============================================
+           Commission History
+           Shows agents and commissions related to this property
+           Links to Agent Commission System
+           ============================================ -->
+      <div class="card mb-lg">
+        <div class="card-header">
+          <h3>Commission Records</h3>
+          <p class="text-muted" style="font-size: 12px;">From Agent Commission System (Relationship: Property ← Many Commissions)</p>
+        </div>
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Commission ID</th>
+                <th>Agent</th>
+                <th>Sale Amount</th>
+                <th>Commission Rate</th>
+                <th>Commission Amount</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>COM-0512</td>
+                <td>Agent Rodriguez</td>
+                <td>₱3,500,000</td>
+                <td>3%</td>
+                <td>₱105,000</td>
+                <td><span class="badge badge-success">Approved</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ============================================
+           System Timeline
+           BPMN Workflow history for this property
+           ============================================ -->
+      <div class="card mb-lg">
+        <div class="card-header">
+          <h3>BPMN Workflow Timeline</h3>
+          <p class="text-muted" style="font-size: 12px;">Property journey through the system</p>
+        </div>
+        <div class="card-body">
+          <div style="border-left: 3px solid var(--color-accent); padding-left: var(--spacing-md);">
+            <div style="padding-bottom: var(--spacing-lg); display: flex; gap: var(--spacing-md);">
+              <div style="width: 20px; height: 20px; background: var(--color-success); border-radius: 50%; margin-top: 5px; flex-shrink: 0;"></div>
+              <div>
+                <p><strong>Property Verified</strong></p>
+                <p class="text-muted">Completed on Nov 1, 2024 by Staff Member</p>
+              </div>
+            </div>
+
+            <div style="padding-bottom: var(--spacing-lg); display: flex; gap: var(--spacing-md);">
+              <div style="width: 20px; height: 20px; background: var(--color-success); border-radius: 50%; margin-top: 5px; flex-shrink: 0;"></div>
+              <div>
+                <p><strong>Property Published</strong></p>
+                <p class="text-muted">Completed on Nov 2, 2024</p>
+              </div>
+            </div>
+
+            <div style="display: flex; gap: var(--spacing-md);">
+              <div style="width: 20px; height: 20px; background: var(--color-accent); border-radius: 50%; margin-top: 5px; flex-shrink: 0;"></div>
+              <div>
+                <p><strong>Available for Inquiries</strong></p>
+                <p class="text-muted">Currently active since Nov 2, 2024</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============================================
+           Action Buttons
+           ============================================ -->
+      <div class="card">
+        <div class="card-footer">
+          <a href="property-list.html" class="btn btn-outline">Back to Listing</a>
+          <button class="btn btn-primary">Edit Property</button>
+          <button class="btn btn-warning">Mark as Sold</button>
+          <button class="btn btn-danger">Remove Listing</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============================================
+       Footer
+       ============================================ -->
+  <footer>
+    <div class="footer-content">
+      <p>&copy; 2024 Real Estate Agency Management System | Subsystem 1: Property Listing</p>
+    </div>
+  </footer>
+</body>
+</html>

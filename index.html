@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Real Estate Agency Management System - UI Prototype</title>
+  <link rel="stylesheet" href="assets/styles.css">
+  <style>
+    .hero {
+      background: linear-gradient(135deg, #2C3E50 0%, #34495E 100%);
+      color: white;
+      padding: 60px 20px;
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .hero h1 {
+      color: white;
+      font-size: 2.5em;
+      margin-bottom: 10px;
+    }
+
+    .hero p {
+      color: rgba(255, 255, 255, 0.8);
+      font-size: 1.2em;
+      margin-bottom: 20px;
+    }
+
+    .subsystem-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 30px;
+      margin-bottom: 40px;
+    }
+
+    .subsystem-card {
+      background: white;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      transition: all 0.3s ease;
+    }
+
+    .subsystem-card:hover {
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+      transform: translateY(-5px);
+    }
+
+    .subsystem-header {
+      background: linear-gradient(135deg, #3498DB 0%, #2980B9 100%);
+      color: white;
+      padding: 30px;
+      font-size: 1.5em;
+      font-weight: bold;
+    }
+
+    .subsystem-card.inquiry .subsystem-header {
+      background: linear-gradient(135deg, #E74C3C 0%, #C0392B 100%);
+    }
+
+    .subsystem-card.commission .subsystem-header {
+      background: linear-gradient(135deg, #27AE60 0%, #229954 100%);
+    }
+
+    .page-list {
+      padding: 30px;
+    }
+
+    .page-list ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .page-list li {
+      padding: 12px 0;
+      border-bottom: 1px solid #ECF0F1;
+    }
+
+    .page-list li:last-child {
+      border-bottom: none;
+    }
+
+    .page-list a {
+      color: #3498DB;
+      text-decoration: none;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .page-list a:hover {
+      color: #2980B9;
+      text-decoration: underline;
+    }
+
+    .page-list a::before {
+      content: "📄";
+      font-size: 1.2em;
+    }
+
+    .features-section {
+      background: #ECF0F1;
+      padding: 40px 20px;
+      margin-bottom: 40px;
+      border-radius: 8px;
+    }
+
+    .features-section h2 {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+    }
+
+    .feature-box {
+      background: white;
+      padding: 20px;
+      border-radius: 4px;
+      text-align: center;
+      border-left: 4px solid #3498DB;
+    }
+
+    .feature-box.success {
+      border-left-color: #27AE60;
+    }
+
+    .feature-box.warning {
+      border-left-color: #F39C12;
+    }
+
+    .feature-box h3 {
+      margin-bottom: 10px;
+    }
+
+    .info-box {
+      background: #D6EAF8;
+      border: 1px solid #3498DB;
+      border-radius: 4px;
+      padding: 20px;
+      margin-bottom: 20px;
+      color: #2C3E50;
+    }
+
+    .info-box strong {
+      color: #2980B9;
+    }
+  </style>
+</head>
+<body>
+  <!-- ============================================
+       Header & Navigation
+       ============================================ -->
+  <header>
+    <div class="header-container">
+      <div class="logo">Real Estate Agency Management System</div>
+      <nav>
+        <ul>
+          <li><a href="#property">Property Listing</a></li>
+          <li><a href="#inquiry">Client Inquiry</a></li>
+          <li><a href="#commission">Agent Commission</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============================================
+         Hero Section
+         ============================================ -->
+    <div class="hero">
+      <h1>🏢 Real Estate Agency Management System</h1>
+      <p>Complete UI Prototype with Integrated Three Subsystems</p>
+      <p style="font-size: 0.95em; margin-top: 20px;">
+        Built with HTML5 + CSS3 | Based on BPMN Workflows & Unified ERD Schema
+      </p>
+    </div>
+
+    <div style="max-width: 1200px; margin: 0 auto; padding: 0 20px;">
+      <!-- ============================================
+           Project Overview
+           ============================================ -->
+      <div class="info-box">
+        <strong>📋 Project Overview:</strong><br>
+        This prototype demonstrates a complete real estate agency management system with three integrated subsystems:
+        <strong>Property Listing</strong>, <strong>Client Inquiry</strong>, and <strong>Agent Commission Tracking</strong>.
+        All pages reflect database relationships and BPMN workflow stages.
+      </div>
+
+      <!-- ============================================
+           Features Highlight
+           ============================================ -->
+      <div class="features-section">
+        <h2>✨ Key Features</h2>
+        <div class="features-grid">
+          <div class="feature-box success">
+            <h3>12 HTML Pages</h3>
+            <p>4 pages per subsystem with complete functionality</p>
+          </div>
+          <div class="feature-box success">
+            <h3>Responsive Design</h3>
+            <p>Mobile, tablet, and desktop optimized</p>
+          </div>
+          <div class="feature-box success">
+            <h3>Real-Estate Palette</h3>
+            <p>Professional, trust-building color scheme</p>
+          </div>
+          <div class="feature-box success">
+            <h3>ERD Integration</h3>
+            <p>Database schema reflected in UI</p>
+          </div>
+          <div class="feature-box success">
+            <h3>BPMN Workflows</h3>
+            <p>Business processes visualized in page flows</p>
+          </div>
+          <div class="feature-box success">
+            <h3>Semantic HTML</h3>
+            <p>Accessible, standards-compliant markup</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============================================
+           Subsystem 1: Property Listing
+           ============================================ -->
+      <div id="property">
+        <h2 style="margin-bottom: 30px;">📍 Subsystem 1: Property Listing System</h2>
+        <div class="subsystem-grid">
+          <div class="subsystem-card">
+            <div class="subsystem-header">
+              📋 Property List
+            </div>
+            <div class="page-list">
+              <p style="color: #7F8C8D; margin-bottom: 15px;">
+                <strong>Main Dashboard</strong><br>
+                View all properties with filtering and search capabilities
+              </p>
+              <ul>
+                <li><a href="property-listing/property-list.html">Open Property List</a></li>
+              </ul>
+              <p style="font-size: 0.9em; color: #95A5A6; margin-top: 15px;">
+                Shows: PropertyID, OwnerID, Address, Type, Price, Status<br>
+                Features: Filtering, Search, Add New Button, Statistics
+              </p>
+            </div>
+          </div>
+
+          <div class="subsystem-card">
+            <div class="subsystem-header">
+              ➕ Add Property
+            </div>
+            <div class="page-list">
+              <p style="color: #7F8C8D; margin-bottom: 15px;">
+                <strong>New Property Form</strong><br>
+                Submit property information for verification
+              </p>
+              <ul>
+                <li><a href="property-listing/add-property.html">Open Add Property Form</a></li>
+              </ul>
+              <p style="font-size: 0.9em; color: #95A5A6; margin-top: 15px;">
+                Includes: Owner lookup, Compliance checklist<br>
+                BPMN Stage: Receive & Encode
+              </p>
+            </div>
+          </div>
+
+          <div class="subsystem-card">
+            <div class="subsystem-header">
+              📄 Property Details
+            </div>
+            <div class="page-list">
+              <p style="color: #7F8C8D; margin-bottom: 15px;">
+                <strong>Full Property View</strong><br>
+                Complete details with related inquiries & commissions
+              </p>
+              <ul>
+                <li><a href="property-listing/property-details.html">Open Property Details</a></li>
+              </ul>
+              <p style="font-size: 0.9em; color: #95A5A6; margin-top: 15px;">
+                Shows: Full specs, Owner info, Related Inquiries, Commissions
+              </p>
+            </div>
+          </div>
+
+          <div class="subsystem-card">
+            <div class="subsystem-header">
+              ✓ Verification Status
+            </div>
+            <div class="page-list">
+              <p style="color: #7F8C8D; margin-bottom: 15px;">
+                <strong>BPMN Verification Workflow</strong><br>
+                Verify documents and compliance before publication
+              </p>
+              <ul>
+                <li><a href="property-listing/verification-status.html">Open Verification Page</a></li>
+              </ul>
+              <p style="font-size: 0.9em; color: #95A5A6; margin-top: 15px;">
+                Features: Document checklist, Progress tracking, Approval actions<br>
+                BPMN Stage: Verification → Publishing
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============================================
+           Subsystem 2: Client Inquiry
+           ============================================ -->
+      <div id="inquiry" style="margin-top: 50px;">
+        <h2 style="margin-bottom: 30px;">👥 Subsystem 2: Client Inquiry System</h2>
+        <div class="subsystem-grid">
+          <div class="subsystem-card inquiry">
+            <div class="subsystem-header">
+              📥 Inquiry Dashboard
+            </div>
+            <div class="page-list">
+              <p style="color: #7F8C8D; margin-bottom: 15px;">
+                <strong>Main Inquiry Dashboard</strong><br>
+                Track all client inquiries and their status
+              </p>
+              <ul>
+                <li><a href="client-inquiry/inquiry-dashboard.html">Open Inquiry Dashboard</a></li>
+              </ul>
+              <p style="font-size: 0.9em; color: #95A5A6; margin-top: 15px;">
+                Shows: InquiryID, ClientID, Status, Preferences<br>
+                Metrics: Pending, Matched, Converted, Active
+              </p>
+            </div>
+          </div>
+
+          <div class="subsystem-card inquiry">
+            <div class="subsystem-header">
+              ➕ Add Inquiry
+            </div>
+            <div class="page-list">
+              <p style="color: #7F8C8D; margin-bottom: 15px;">
+                <strong>New Client Inquiry Form</strong><br>
+                Receive and record client property preferences
+              </p>
+              <ul>
+                <li><a href="client-inquiry/add-inquiry.html">Open Add Inquiry Form</a></li>
+              </ul>
+              <p style="font-size: 0.9em; color: #95A5A6; margin-top: 15px;">
+                Includes: Client info, Budget, Preferences, Agent assignment<br>
+                BPMN Stage: Receive Inquiry
+              </p>
+            </div>
+          </div>
+
+          <div class="subsystem-card inquiry">
+            <div class="subsystem-header">
+              🎯 Matching Results
+            </div>
+            <div class="page-list">
+              <p style="color: #7F8C8D; margin-bottom: 15px;">
+                <strong>BPMN Matching Workflow</strong><br>
+                Show matched properties with scores and reasons
+              </p>
+              <ul>
+                <li><a href="client-inquiry/matching-results.html">Open Matching Results</a></li>
+              </ul>
+              <p style="font-size: 0.9em; color: #95A5A6; margin-top: 15px;">
+                Features: Match scoring, Property cards, Forward to agent<br>
+                BPMN Stage: Matching → Forward to Agent
+              </p>
+            </div>
+          </div>
+
+          <div class="subsystem-card inquiry">
+            <div class="subsystem-header">
+              👤 Client Details
+            </div>
+            <div class="page-list">
+              <p style="color: #7F8C8D; margin-bottom: 15px;">
+                <strong>Client Profile & History</strong><br>
+                View client information and all their inquiries
+              </p>
+              <ul>
+                <li><a href="client-inquiry/client-details.html">Open Client Details</a></li>
+              </ul>
+              <p style="font-size: 0.9em; color: #95A5A6; margin-top: 15px;">
+                Shows: Contact info, Inquiry history, Conversions<br>
+                ERD: One Client → Many Inquiries
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============================================
+           Subsystem 3: Agent Commission
+           ============================================ -->
+      <div id="commission" style="margin-top: 50px;">
+        <h2 style="margin-bottom: 30px;">💰 Subsystem 3: Agent Commission Tracking System</h2>
+        <div class="subsystem-grid">
+          <div class="subsystem-card commission">
+            <div class="subsystem-header">
+              📊 Commission Summary
+            </div>
+            <div class="page-list">
+              <p style="color: #7F8C8D; margin-bottom: 15px;">
+                <strong>Main Commission Dashboard</strong><br>
+                Overview of all commissions and agent performance
+              </p>
+              <ul>
+                <li><a href="agent-commission/commission-summary.html">Open Commission Summary</a></li>
+              </ul>
+              <p style="font-size: 0.9em; color: #95A5A6; margin-top: 15px;">
+                Shows: CommissionID, AgentID, SaleAmount, Status<br>
+                Metrics: Total, Approved, Pending, Approved amount
+              </p>
+            </div>
+          </div>
+
+          <div class="subsystem-card commission">
+            <div class="subsystem-header">
+              ➕ Add Commission
+            </div>
+            <div class="page-list">
+              <p style="color: #7F8C8D; margin-bottom: 15px;">
+                <strong>New Commission Record Form</strong><br>
+                Record and calculate commission for a sale
+              </p>
+              <ul>
+                <li><a href="agent-commission/add-commission.html">Open Add Commission Form</a></li>
+              </ul>
+              <p style="font-size: 0.9em; color: #95A5A6; margin-top: 15px;">
+                Includes: Agent lookup, Property lookup, Amount calculation<br>
+                Auto-calculates: Commission = Sale Amount × Rate %
+              </p>
+            </div>
+          </div>
+
+          <div class="subsystem-card commission">
+            <div class="subsystem-header">
+              ✓ Verification
+            </div>
+            <div class="page-list">
+              <p style="color: #7F8C8D; margin-bottom: 15px;">
+                <strong>BPMN Verification Workflow</strong><br>
+                Verify and approve commissions for payment
+              </p>
+              <ul>
+                <li><a href="agent-commission/commission-verification.html">Open Commission Verification</a></li>
+              </ul>
+              <p style="font-size: 0.9em; color: #95A5A6; margin-top: 15px;">
+                Features: Calculation review, Audit trail, Approval actions<br>
+                BPMN Stage: Verify → Approve → Pay
+              </p>
+            </div>
+          </div>
+
+          <div class="subsystem-card commission">
+            <div class="subsystem-header">
+              💵 Earnings Breakdown
+            </div>
+            <div class="page-list">
+              <p style="color: #7F8C8D; margin-bottom: 15px;">
+                <strong>Agent Earnings & Performance</strong><br>
+                Individual agent earnings details and payment history
+              </p>
+              <ul>
+                <li><a href="agent-commission/earnings-breakdown.html">Open Earnings Breakdown</a></li>
+              </ul>
+              <p style="font-size: 0.9em; color: #95A5A6; margin-top: 15px;">
+                Shows: All commissions, Monthly summary, YTD performance<br>
+                ERD: One Agent → Many Commissions
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============================================
+           Additional Resources
+           ============================================ -->
+      <div style="margin-top: 50px; margin-bottom: 40px;">
+        <h2>📚 Documentation & Resources</h2>
+        <div class="card">
+          <div class="card-body">
+            <ul style="list-style-position: inside; color: #2C3E50; line-height: 1.8;">
+              <li><strong><a href="README.md" style="color: #3498DB; text-decoration: none;">README.md</a></strong> - Complete project documentation including:
+                <ul style="margin-left: 30px; margin-top: 10px;">
+                  <li>Project structure and architecture</li>
+                  <li>Design system details (colors, typography)</li>
+                  <li>BPMN workflow integration</li>
+                  <li>ERD database schema mapping</li>
+                  <li>Page descriptions and features</li>
+                  <li>Technical implementation notes</li>
+                  <li>How to use and extend the prototype</li>
+                </ul>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============================================
+           Quick Reference
+           ============================================ -->
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin-bottom: 40px;">
+        <div class="card">
+          <div class="card-header">
+            <h3>🎨 Design System</h3>
+          </div>
+          <div class="card-body">
+            <p><strong>Color Palette:</strong></p>
+            <ul style="font-size: 0.9em; margin-left: 20px;">
+              <li>Primary: #2C3E50</li>
+              <li>Secondary: #E74C3C</li>
+              <li>Accent: #3498DB</li>
+              <li>Success: #27AE60</li>
+              <li>Warning: #F39C12</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h3>📱 Responsive Breakpoints</h3>
+          </div>
+          <div class="card-body">
+            <p style="font-size: 0.9em;">
+              <strong>Mobile:</strong> &lt; 768px<br>
+              <strong>Tablet:</strong> 768px - 1024px<br>
+              <strong>Desktop:</strong> &gt; 1024px
+            </p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h3>📊 Key Statistics</h3>
+          </div>
+          <div class="card-body">
+            <p style="font-size: 0.9em;">
+              <strong>12 Pages:</strong> 4 per subsystem<br>
+              <strong>1 Stylesheet:</strong> Shared CSS<br>
+              <strong>100% Responsive:</strong> All devices
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============================================
+           Getting Started
+           ============================================ -->
+      <div class="info-box" style="margin-bottom: 40px;">
+        <strong>🚀 Getting Started:</strong><br><br>
+        1. <strong>Start Here:</strong> Open any page from the subsystems above<br>
+        2. <strong>Explore Navigation:</strong> Use the header navigation to switch between subsystems<br>
+        3. <strong>Click Links:</strong> All action buttons link to related pages<br>
+        4. <strong>Read Documentation:</strong> Check README.md for detailed information<br>
+        5. <strong>Responsive Testing:</strong> Resize browser window to see mobile/tablet layout
+      </div>
+
+      <!-- ============================================
+           Footer Spacer
+           ============================================ -->
+      <div style="height: 40px;"></div>
+    </div>
+  </main>
+
+  <!-- ============================================
+       Footer
+       ============================================ -->
+  <footer>
+    <div class="footer-content">
+      <p>&copy; 2024 Real Estate Agency Management System | Complete UI Prototype</p>
+      <p style="font-size: 0.9em; margin-top: 10px;">Built with HTML5 + CSS3 | Based on BPMN Workflows & Unified ERD Schema</p>
+    </div>
+  </footer>
+</body>
+</html>

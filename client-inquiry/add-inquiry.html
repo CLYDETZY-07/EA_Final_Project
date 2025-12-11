@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Add Client Inquiry | Real Estate Agency</title>
+  <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+  <!-- ============================================
+       Header & Navigation
+       ============================================ -->
+  <header>
+    <div class="header-container">
+      <div class="logo">Real Estate Agency Management System</div>
+      <nav>
+        <ul>
+          <li><a href="../property-listing/property-list.html">Property Listing</a></li>
+          <li><a href="inquiry-dashboard.html" class="active">Client Inquiry</a></li>
+          <li><a href="../agent-commission/commission-summary.html">Agent Commission</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ============================================
+       Main Content
+       New Client Inquiry Form
+       BPMN: First step - Receiving inquiry
+       ============================================ -->
+  <main>
+    <section>
+      <div class="section-header">
+        <h1>New Client Inquiry</h1>
+        <a href="inquiry-dashboard.html" class="btn btn-outline">← Back to Dashboard</a>
+      </div>
+
+      <!-- ============================================
+           BPMN Workflow Information
+           ============================================ -->
+      <div class="alert alert-info">
+        <strong>ℹ️ BPMN Workflow:</strong> Inquiries go through: <strong>Received</strong> →
+        <strong>Matching</strong> → <strong>Forwarded to Agent</strong> → <strong>Closed/Converted</strong>
+      </div>
+
+      <!-- ============================================
+           Client Information Form
+           ERD Fields: ClientID, InquiryID, ClientPreferences, InquiryStatus
+           ============================================ -->
+      <form>
+        <!-- ============================================
+             Section 1: Client Information
+             New or Existing Client
+             ============================================ -->
+        <div class="card">
+          <div class="card-header">
+            <h2>Client Information</h2>
+            <p class="text-muted">One-to-Many: Client can have Multiple Inquiries</p>
+          </div>
+          <div class="card-body">
+            <!-- Client Type Selection -->
+            <div class="form-group">
+              <label>Client Type</label>
+              <div style="display: flex; gap: var(--spacing-md);">
+                <label style="display: flex; align-items: center; gap: var(--spacing-xs);">
+                  <input type="radio" name="client-type" value="new" checked> New Client
+                </label>
+                <label style="display: flex; align-items: center; gap: var(--spacing-xs);">
+                  <input type="radio" name="client-type" value="existing"> Existing Client
+                </label>
+              </div>
+            </div>
+
+            <!-- New Client Information -->
+            <div id="new-client-section">
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="client-name">Full Name *</label>
+                  <input type="text" id="client-name" placeholder="John Doe" required>
+                </div>
+                <div class="form-group">
+                  <label for="client-id">Client ID (Auto-generated)</label>
+                  <input type="text" id="client-id" value="CLI-NEW" readonly>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="email">Email Address *</label>
+                  <input type="email" id="email" placeholder="john@email.com" required>
+                </div>
+                <div class="form-group">
+                  <label for="phone">Phone Number *</label>
+                  <input type="tel" id="phone" placeholder="+63 9XX XXXX XXXX" required>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="address">Residential Address</label>
+                  <input type="text" id="address" placeholder="123 Street, City">
+                </div>
+                <div class="form-group">
+                  <label for="occupation">Occupation</label>
+                  <input type="text" id="occupation" placeholder="Profession">
+                </div>
+              </div>
+            </div>
+
+            <!-- Existing Client Selection -->
+            <div id="existing-client-section" style="display: none;">
+              <div class="form-row full">
+                <div class="form-group">
+                  <label for="existing-client">Select Existing Client *</label>
+                  <select id="existing-client">
+                    <option value="">-- Choose Client --</option>
+                    <option value="CLI-101">CLI-101: Maria Santos</option>
+                    <option value="CLI-102">CLI-102: Juan Dela Cruz</option>
+                    <option value="CLI-103">CLI-103: Pedro Reyes</option>
+                    <option value="CLI-104">CLI-104: Rosa Garcia</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ============================================
+             Section 2: Client Preferences
+             Critical for BPMN Matching stage
+             ============================================ -->
+        <div class="card">
+          <div class="card-header">
+            <h2>Property Preferences</h2>
+            <p class="text-muted">ERD Field: ClientPreferences - Used for matching algorithm</p>
+          </div>
+          <div class="card-body">
+            <!-- Property Type Preference -->
+            <div class="form-group">
+              <label>Preferred Property Type(s) *</label>
+              <div style="display: flex; flex-wrap: wrap; gap: var(--spacing-md);">
+                <label style="display: flex; align-items: center; gap: var(--spacing-xs);">
+                  <input type="checkbox" name="property-type" value="house"> House
+                </label>
+                <label style="display: flex; align-items: center; gap: var(--spacing-xs);">
+                  <input type="checkbox" name="property-type" value="condo"> Condo
+                </label>
+                <label style="display: flex; align-items: center; gap: var(--spacing-xs);">
+                  <input type="checkbox" name="property-type" value="lot"> Lot
+                </label>
+                <label style="display: flex; align-items: center; gap: var(--spacing-xs);">
+                  <input type="checkbox" name="property-type" value="commercial"> Commercial
+                </label>
+                <label style="display: flex; align-items: center; gap: var(--spacing-xs);">
+                  <input type="checkbox" name="property-type" value="apartment"> Apartment
+                </label>
+              </div>
+            </div>
+
+            <!-- Location Preferences -->
+            <div class="form-row">
+              <div class="form-group">
+                <label for="preferred-city">Preferred City/Location</label>
+                <input type="text" id="preferred-city" placeholder="e.g., Manila, Cebu, BGC">
+              </div>
+              <div class="form-group">
+                <label for="preferred-province">Preferred Province</label>
+                <input type="text" id="preferred-province" placeholder="e.g., Metro Manila">
+              </div>
+            </div>
+
+            <!-- Budget Range -->
+            <div class="form-row">
+              <div class="form-group">
+                <label for="budget-min">Minimum Budget (₱) *</label>
+                <input type="number" id="budget-min" placeholder="1000000" min="0" required>
+              </div>
+              <div class="form-group">
+                <label for="budget-max">Maximum Budget (₱) *</label>
+                <input type="number" id="budget-max" placeholder="5000000" min="0" required>
+              </div>
+            </div>
+
+            <!-- Property Requirements -->
+            <div class="form-row">
+              <div class="form-group">
+                <label for="min-bedrooms">Minimum Bedrooms</label>
+                <input type="number" id="min-bedrooms" min="0" value="0">
+              </div>
+              <div class="form-group">
+                <label for="min-bathrooms">Minimum Bathrooms</label>
+                <input type="number" id="min-bathrooms" min="0" value="0">
+              </div>
+              <div class="form-group">
+                <label for="min-area">Minimum Area (m²)</label>
+                <input type="number" id="min-area" placeholder="100" min="0">
+              </div>
+            </div>
+
+            <!-- Additional Preferences -->
+            <div class="form-group">
+              <label for="additional-preferences">Additional Preferences / Special Requirements</label>
+              <textarea id="additional-preferences" placeholder="e.g., Near schools, with garage, near mall, etc..."></textarea>
+            </div>
+          </div>
+        </div>
+
+        <!-- ============================================
+             Section 3: Inquiry Details
+             InquiryStatus: Initially "New"
+             ============================================ -->
+        <div class="card">
+          <div class="card-header">
+            <h2>Inquiry Details</h2>
+            <p class="text-muted">ERD Field: InquiryStatus - Tracks inquiry through BPMN workflow</p>
+          </div>
+          <div class="card-body">
+            <!-- Inquiry Type -->
+            <div class="form-row">
+              <div class="form-group">
+                <label for="inquiry-type">Inquiry Type *</label>
+                <select id="inquiry-type" required>
+                  <option value="">-- Select Type --</option>
+                  <option value="buy">For Purchase (Buy)</option>
+                  <option value="rent">For Rent/Lease</option>
+                  <option value="investment">Investment Property</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="urgency">Urgency Level</label>
+                <select id="urgency">
+                  <option value="low">Low - No specific timeline</option>
+                  <option value="medium" selected>Medium - Within 3-6 months</option>
+                  <option value="high">High - Urgent, within 1 month</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Inquiry Status (Auto) -->
+            <div class="form-group">
+              <label for="status">Initial Status</label>
+              <input type="text" id="status" value="New - Pending Matching" readonly>
+              <p class="text-muted" style="font-size: 12px;">Status will update through BPMN workflow stages</p>
+            </div>
+
+            <!-- Inquiry Submission Date -->
+            <div class="form-group">
+              <label for="submission-date">Submission Date</label>
+              <input type="date" id="submission-date" readonly>
+            </div>
+
+            <!-- Additional Notes -->
+            <div class="form-group">
+              <label for="inquiry-notes">Inquiry Notes / Comments</label>
+              <textarea id="inquiry-notes" placeholder="Any additional information about the client or inquiry..."></textarea>
+            </div>
+          </div>
+        </div>
+
+        <!-- ============================================
+             Section 4: Preferred Agent (Optional)
+             Can assign inquiry to specific agent
+             ============================================ -->
+        <div class="card">
+          <div class="card-header">
+            <h2>Agent Assignment (Optional)</h2>
+            <p class="text-muted">BPMN: Inquiry is normally auto-matched and assigned to agent</p>
+          </div>
+          <div class="card-body">
+            <div class="form-group">
+              <label for="preferred-agent">Preferred Agent (if any)</label>
+              <select id="preferred-agent">
+                <option value="">-- Auto-assign (Recommended) --</option>
+                <option value="AG-101">AG-101: Agent Rodriguez</option>
+                <option value="AG-102">AG-102: Agent Garcia</option>
+                <option value="AG-103">AG-103: Agent Santos</option>
+                <option value="AG-104">AG-104: Agent Reyes</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- ============================================
+             Form Actions
+             ============================================ -->
+        <div class="card">
+          <div class="card-footer">
+            <a href="inquiry-dashboard.html" class="btn btn-outline">Cancel</a>
+            <button type="reset" class="btn btn-secondary">Clear Form</button>
+            <button type="submit" class="btn btn-primary">Submit Inquiry</button>
+          </div>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <!-- ============================================
+       Footer
+       ============================================ -->
+  <footer>
+    <div class="footer-content">
+      <p>&copy; 2024 Real Estate Agency Management System | Subsystem 2: Client Inquiry</p>
+    </div>
+  </footer>
+
+  <!-- ============================================
+       Simple Script to Toggle Client Type
+       (Note: Project spec is HTML+CSS only, but this is minimal interaction)
+       ============================================ -->
+  <script>
+    document.querySelectorAll('input[name="client-type"]').forEach(radio => {
+      radio.addEventListener('change', function() {
+        const newClientSection = document.getElementById('new-client-section');
+        const existingClientSection = document.getElementById('existing-client-section');
+        if (this.value === 'new') {
+          newClientSection.style.display = 'block';
+          existingClientSection.style.display = 'none';
+        } else {
+          newClientSection.style.display = 'none';
+          existingClientSection.style.display = 'block';
+        }
+      });
+    });
+
+    // Set today's date
+    document.getElementById('submission-date').valueAsDate = new Date();
+  </script>
+</body>
+</html>

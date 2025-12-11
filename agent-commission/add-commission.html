@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Add Commission Record | Real Estate Agency</title>
+  <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+  <!-- ============================================
+       Header & Navigation
+       ============================================ -->
+  <header>
+    <div class="header-container">
+      <div class="logo">Real Estate Agency Management System</div>
+      <nav>
+        <ul>
+          <li><a href="../property-listing/property-list.html">Property Listing</a></li>
+          <li><a href="../client-inquiry/inquiry-dashboard.html">Client Inquiry</a></li>
+          <li><a href="commission-summary.html" class="active">Agent Commission</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ============================================
+       Main Content
+       New Commission Record Form
+       BPMN: First step - Recording commission
+       ============================================ -->
+  <main>
+    <section>
+      <div class="section-header">
+        <h1>Add Commission Record</h1>
+        <a href="commission-summary.html" class="btn btn-outline">← Back to Summary</a>
+      </div>
+
+      <!-- ============================================
+           BPMN Information
+           ============================================ -->
+      <div class="alert alert-info">
+        <strong>ℹ️ BPMN Workflow:</strong> Commission workflow: <strong>Created</strong> →
+        <strong>Computed</strong> → <strong>Verified</strong> → <strong>Approved</strong> →
+        <strong>Paid</strong>
+      </div>
+
+      <!-- ============================================
+           Commission Form
+           ERD Fields: CommissionID, AgentID, PropertyID,
+           SaleAmount, CommissionRate, CommissionStatus
+           ============================================ -->
+      <form>
+        <!-- ============================================
+             Section 1: Commission Header
+             ============================================ -->
+        <div class="card">
+          <div class="card-header">
+            <h2>Commission Information</h2>
+            <p class="text-muted">ERD: Record the basic commission details</p>
+          </div>
+          <div class="card-body">
+            <!-- Commission ID (Auto-generated) -->
+            <div class="form-row">
+              <div class="form-group">
+                <label for="commission-id">Commission ID (Auto-generated)</label>
+                <input type="text" id="commission-id" value="COM-0518" readonly>
+              </div>
+              <div class="form-group">
+                <label for="commission-date">Commission Date *</label>
+                <input type="date" id="commission-date" required>
+              </div>
+            </div>
+
+            <!-- Commission Status (Initially "Created") -->
+            <div class="form-group">
+              <label for="status">Initial Status</label>
+              <input type="text" id="status" value="Created - Pending Computation" readonly>
+              <p class="text-muted" style="font-size: 12px;">Status will update through BPMN verification workflow</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- ============================================
+             Section 2: Transaction Details
+             Sale Amount and Commission Calculation
+             ============================================ -->
+        <div class="card">
+          <div class="card-header">
+            <h2>Transaction Details</h2>
+            <p class="text-muted">Sale amount and commission parameters</p>
+          </div>
+          <div class="card-body">
+            <!-- Agent Selection -->
+            <div class="form-row">
+              <div class="form-group">
+                <label for="agent-id">Agent ID (Lookup) *</label>
+                <select id="agent-id" required>
+                  <option value="">-- Select Agent --</option>
+                  <option value="AG-101">AG-101: Agent Rodriguez</option>
+                  <option value="AG-102">AG-102: Agent Garcia</option>
+                  <option value="AG-103">AG-103: Agent Santos</option>
+                  <option value="AG-104">AG-104: Agent Reyes</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="agent-name">Agent Name</label>
+                <input type="text" id="agent-name" placeholder="Auto-filled" readonly>
+              </div>
+            </div>
+
+            <!-- Property Selection -->
+            <div class="form-row">
+              <div class="form-group">
+                <label for="property-id">Property ID (Lookup) *</label>
+                <select id="property-id" required>
+                  <option value="">-- Select Property --</option>
+                  <option value="PROP-001">PROP-001: 123 Main Street</option>
+                  <option value="PROP-002">PROP-002: 456 Park Avenue</option>
+                  <option value="PROP-003">PROP-003: 789 Bayside Lot</option>
+                  <option value="PROP-004">PROP-004: 321 Business Plaza</option>
+                  <option value="PROP-005">PROP-005: 654 Residential Enclave</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="property-address">Property Address</label>
+                <input type="text" id="property-address" placeholder="Auto-filled" readonly>
+              </div>
+            </div>
+
+            <!-- Sale Information -->
+            <div class="form-row">
+              <div class="form-group">
+                <label for="sale-amount">Sale Amount (₱) *</label>
+                <input type="number" id="sale-amount" placeholder="5000000" min="0" required>
+              </div>
+              <div class="form-group">
+                <label for="sale-date">Sale/Closing Date *</label>
+                <input type="date" id="sale-date" required>
+              </div>
+            </div>
+
+            <!-- Commission Rate & Calculation -->
+            <div class="form-row">
+              <div class="form-group">
+                <label for="commission-rate">Commission Rate (%) *</label>
+                <input type="number" id="commission-rate" placeholder="3" min="0" max="100" step="0.1" required>
+              </div>
+              <div class="form-group">
+                <label for="commission-amount">Commission Amount (₱)</label>
+                <input type="number" id="commission-amount" placeholder="Auto-calculated" readonly>
+                <p class="text-muted" style="font-size: 12px;">Automatically calculated: Sale Amount × Rate %</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ============================================
+             Section 3: Commission Adjustments
+             Bonuses, deductions, or adjustments
+             ============================================ -->
+        <div class="card">
+          <div class="card-header">
+            <h2>Commission Adjustments (Optional)</h2>
+            <p class="text-muted">Additional bonuses, deductions, or rate adjustments</p>
+          </div>
+          <div class="card-body">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="bonus">Performance Bonus (₱)</label>
+                <input type="number" id="bonus" placeholder="0" min="0" value="0">
+              </div>
+              <div class="form-group">
+                <label for="deduction">Deductions (₱)</label>
+                <input type="number" id="deduction" placeholder="0" min="0" value="0">
+              </div>
+              <div class="form-group">
+                <label for="final-amount">Final Commission Amount (₱)</label>
+                <input type="number" id="final-amount" placeholder="Auto-calculated" readonly>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="adjustment-notes">Adjustment Notes</label>
+              <textarea id="adjustment-notes" placeholder="Reason for any bonus or deduction..."></textarea>
+            </div>
+          </div>
+        </div>
+
+        <!-- ============================================
+             Section 4: Supporting Documentation
+             Links between subsystems
+             ============================================ -->
+        <div class="card">
+          <div class="card-header">
+            <h2>Related Records</h2>
+            <p class="text-muted">Links to Property Listing and Client Inquiry systems</p>
+          </div>
+          <div class="card-body">
+            <!-- Client Information -->
+            <div class="form-row">
+              <div class="form-group">
+                <label for="client-id">Client ID (from Inquiry System)</label>
+                <select id="client-id">
+                  <option value="">-- Optional: Link to Client --</option>
+                  <option value="CLI-201">CLI-201: John Doe</option>
+                  <option value="CLI-202">CLI-202: Jane Smith</option>
+                  <option value="CLI-203">CLI-203: Robert Johnson</option>
+                  <option value="CLI-204">CLI-204: Maria Cruz</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="inquiry-id">Inquiry ID (from Inquiry System)</label>
+                <input type="text" id="inquiry-id" placeholder="e.g., INQ-0845">
+              </div>
+            </div>
+
+            <!-- Reference Numbers -->
+            <div class="form-row full">
+              <div class="form-group">
+                <label for="reference-notes">Supporting Documentation / Reference Notes</label>
+                <textarea id="reference-notes" placeholder="Reference sales documents, contract numbers, or any supporting information..."></textarea>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ============================================
+             Section 5: Payment Information
+             ============================================ -->
+        <div class="card">
+          <div class="card-header">
+            <h2>Payment Information</h2>
+            <p class="text-muted">How and when to pay the commission</p>
+          </div>
+          <div class="card-body">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="payment-method">Payment Method *</label>
+                <select id="payment-method" required>
+                  <option value="">-- Select Method --</option>
+                  <option value="bank-transfer">Bank Transfer</option>
+                  <option value="check">Check</option>
+                  <option value="cash">Cash</option>
+                  <option value="other">Other</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="scheduled-payout">Scheduled Payout Date</label>
+                <input type="date" id="scheduled-payout">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="bank-details">Bank/Payment Details (if applicable)</label>
+              <input type="text" id="bank-details" placeholder="Account number, bank name, etc.">
+            </div>
+          </div>
+        </div>
+
+        <!-- ============================================
+             Form Actions
+             ============================================ -->
+        <div class="card">
+          <div class="card-footer">
+            <a href="commission-summary.html" class="btn btn-outline">Cancel</a>
+            <button type="reset" class="btn btn-secondary">Clear Form</button>
+            <button type="submit" class="btn btn-primary">Create Commission Record</button>
+          </div>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <!-- ============================================
+       Footer
+       ============================================ -->
+  <footer>
+    <div class="footer-content">
+      <p>&copy; 2024 Real Estate Agency Management System | Subsystem 3: Agent Commission</p>
+    </div>
+  </footer>
+
+  <!-- ============================================
+       Simple Scripts for auto-calculation
+       ============================================ -->
+  <script>
+    // Auto-calculate commission amount
+    document.getElementById('sale-amount').addEventListener('input', function() {
+      calculateCommission();
+    });
+
+    document.getElementById('commission-rate').addEventListener('input', function() {
+      calculateCommission();
+    });
+
+    document.getElementById('bonus').addEventListener('input', function() {
+      calculateFinal();
+    });
+
+    document.getElementById('deduction').addEventListener('input', function() {
+      calculateFinal();
+    });
+
+    function calculateCommission() {
+      const saleAmount = parseFloat(document.getElementById('sale-amount').value) || 0;
+      const rate = parseFloat(document.getElementById('commission-rate').value) || 0;
+      const commission = (saleAmount * rate) / 100;
+      document.getElementById('commission-amount').value = commission.toFixed(2);
+      calculateFinal();
+    }
+
+    function calculateFinal() {
+      const commission = parseFloat(document.getElementById('commission-amount').value) || 0;
+      const bonus = parseFloat(document.getElementById('bonus').value) || 0;
+      const deduction = parseFloat(document.getElementById('deduction').value) || 0;
+      const final = commission + bonus - deduction;
+      document.getElementById('final-amount').value = final.toFixed(2);
+    }
+
+    // Set today's date
+    document.getElementById('commission-date').valueAsDate = new Date();
+  </script>
+</body>
+</html>

@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agent Earnings Breakdown | Real Estate Agency</title>
+  <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+  <!-- ============================================
+       Header & Navigation
+       ============================================ -->
+  <header>
+    <div class="header-container">
+      <div class="logo">Real Estate Agency Management System</div>
+      <nav>
+        <ul>
+          <li><a href="../property-listing/property-list.html">Property Listing</a></li>
+          <li><a href="../client-inquiry/inquiry-dashboard.html">Client Inquiry</a></li>
+          <li><a href="commission-summary.html" class="active">Agent Commission</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ============================================
+       Main Content
+       Individual Agent Earnings Breakdown
+       Shows all commissions and performance for one agent
+       ERD: One Agent has Many Commissions
+       ============================================ -->
+  <main>
+    <section>
+      <div class="section-header">
+        <h1>Agent Earnings Breakdown</h1>
+        <div class="btn-group">
+          <a href="commission-summary.html" class="btn btn-outline">← Back to Summary</a>
+        </div>
+      </div>
+
+      <!-- ============================================
+           Agent Profile Header
+           ============================================ -->
+      <div class="card mb-lg">
+        <div class="card-header">
+          <div style="display: flex; justify-content: space-between; align-items: start;">
+            <div>
+              <h2>Agent Garcia</h2>
+              <p class="text-muted">Agent ID: <strong>AG-102</strong></p>
+            </div>
+            <div style="text-align: right;">
+              <p class="text-muted">Total Earnings (This Month)</p>
+              <p style="font-size: 28px; color: var(--color-success); font-weight: bold;">₱252,000</p>
+            </div>
+          </div>
+        </div>
+        <div class="card-body">
+          <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--spacing-md);">
+            <div>
+              <p class="text-muted" style="font-size: 12px;">EMAIL</p>
+              <p><strong>garcia@agency.com</strong></p>
+            </div>
+            <div>
+              <p class="text-muted" style="font-size: 12px;">PHONE</p>
+              <p><strong>+63 917 333 4444</strong></p>
+            </div>
+            <div>
+              <p class="text-muted" style="font-size: 12px;">STATUS</p>
+              <p><span class="badge badge-success">Active</span></p>
+            </div>
+            <div>
+              <p class="text-muted" style="font-size: 12px;">JOINED</p>
+              <p><strong>March 2023</strong></p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============================================
+           Performance Metrics
+           ============================================ -->
+      <div class="grid mb-lg">
+        <div class="card">
+          <div class="card-body">
+            <h3>📊 Sales This Month</h3>
+            <p style="font-size: 2em; color: var(--color-accent); font-weight: bold;">2</p>
+            <p class="text-muted">Closed deals</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-body">
+            <h3>💰 Total Sales Amount</h3>
+            <p style="font-size: 2em; color: var(--color-accent); font-weight: bold;">₱5,750,000</p>
+            <p class="text-muted">Combined value</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-body">
+            <h3>✓ Approved Commissions</h3>
+            <p style="font-size: 2em; color: var(--color-success); font-weight: bold;">2</p>
+            <p class="text-muted">Ready for payout</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-body">
+            <h3>⏳ Pending Verification</h3>
+            <p style="font-size: 2em; color: var(--color-warning); font-weight: bold;">1</p>
+            <p class="text-muted">Awaiting review</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============================================
+           Detailed Commission Records
+           Table showing all commissions for this agent
+           ERD Relationship: One Agent ← Many Commissions
+           ============================================ -->
+      <div class="card mb-lg">
+        <div class="card-header">
+          <h3>Commission Records</h3>
+          <p class="text-muted" style="font-size: 12px;">ERD Relationship: One Agent has Multiple Commission Records</p>
+        </div>
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Commission ID</th>
+                <th>Property</th>
+                <th>Sale Amount</th>
+                <th>Rate</th>
+                <th>Commission</th>
+                <th>Adjustments</th>
+                <th>Final Amount</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <!-- Commission 1 -->
+              <tr>
+                <td><strong>COM-0512</strong></td>
+                <td>PROP-001<br><small class="text-muted">123 Main Street</small></td>
+                <td>₱3,500,000</td>
+                <td>3%</td>
+                <td>₱105,000</td>
+                <td>-</td>
+                <td><strong>₱105,000</strong></td>
+                <td><span class="badge badge-success">Approved</span></td>
+                <td><a href="commission-verification.html?id=COM-0512" class="btn btn-primary btn-small">View</a></td>
+              </tr>
+
+              <!-- Commission 2 -->
+              <tr>
+                <td><strong>COM-0516</strong></td>
+                <td>PROP-002<br><small class="text-muted">456 Park Avenue</small></td>
+                <td>₱2,250,000</td>
+                <td>3.5%</td>
+                <td>₱78,750</td>
+                <td>+₱15,000<br>(Performance Bonus)</td>
+                <td><strong>₱93,750</strong></td>
+                <td><span class="badge badge-pending">Pending</span></td>
+                <td><a href="commission-verification.html?id=COM-0516" class="btn btn-primary btn-small">Verify</a></td>
+              </tr>
+
+              <!-- Commission 3 (Older) -->
+              <tr>
+                <td><strong>COM-0481</strong></td>
+                <td>PROP-005<br><small class="text-muted">654 Residential Enclave</small></td>
+                <td>₱4,200,000</td>
+                <td>3%</td>
+                <td>₱126,000</td>
+                <td>-</td>
+                <td><strong>₱126,000</strong></td>
+                <td><span class="badge badge-success">Approved</span></td>
+                <td><a href="commission-verification.html?id=COM-0481" class="btn btn-primary btn-small">View</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ============================================
+           Earnings Summary & Analysis
+           Two column layout
+           ============================================ -->
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--spacing-lg);">
+
+        <!-- ============================================
+             Left: Monthly Breakdown
+             ============================================ -->
+        <div>
+          <div class="card">
+            <div class="card-header">
+              <h3>Monthly Earnings Summary</h3>
+            </div>
+            <div class="card-body">
+              <div style="margin-bottom: var(--spacing-lg);">
+                <h4>Current Month (November 2024)</h4>
+                <div style="background-color: var(--color-lighter); padding: var(--spacing-md); border-radius: 4px;">
+                  <div style="display: flex; justify-content: space-between; margin-bottom: var(--spacing-sm);">
+                    <span>Base Commissions:</span>
+                    <strong>₱183,750</strong>
+                  </div>
+                  <div style="display: flex; justify-content: space-between; margin-bottom: var(--spacing-sm);">
+                    <span>Bonuses:</span>
+                    <strong>+₱15,000</strong>
+                  </div>
+                  <div style="display: flex; justify-content: space-between; margin-bottom: var(--spacing-sm); padding-bottom: var(--spacing-sm); border-bottom: 1px solid var(--color-border);">
+                    <span>Deductions:</span>
+                    <strong>-₱0</strong>
+                  </div>
+                  <div style="display: flex; justify-content: space-between; font-size: 18px;">
+                    <span><strong>Total Earned:</strong></span>
+                    <strong style="color: var(--color-success);">₱252,000</strong>
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <h4>Pending Payment</h4>
+                <div style="background-color: var(--color-lighter); padding: var(--spacing-md); border-radius: 4px;">
+                  <div style="display: flex; justify-content: space-between; margin-bottom: var(--spacing-sm);">
+                    <span>Approved & Paid:</span>
+                    <strong style="color: var(--color-success);">₱158,250</strong>
+                  </div>
+                  <div style="display: flex; justify-content: space-between;">
+                    <span>Pending Approval:</span>
+                    <strong style="color: var(--color-warning);">₱93,750</strong>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ============================================
+             Right: Year-to-Date & Statistics
+             ============================================ -->
+        <div>
+          <div class="card">
+            <div class="card-header">
+              <h3>Year-to-Date Performance</h3>
+            </div>
+            <div class="card-body">
+              <div style="margin-bottom: var(--spacing-lg);">
+                <h4>2024 Annual Summary</h4>
+                <div style="background-color: var(--color-lighter); padding: var(--spacing-md); border-radius: 4px;">
+                  <div style="display: flex; justify-content: space-between; margin-bottom: var(--spacing-sm);">
+                    <span>Total Sales Closed:</span>
+                    <strong>18</strong>
+                  </div>
+                  <div style="display: flex; justify-content: space-between; margin-bottom: var(--spacing-sm);">
+                    <span>Total Sales Value:</span>
+                    <strong>₱52,300,000</strong>
+                  </div>
+                  <div style="display: flex; justify-content: space-between; margin-bottom: var(--spacing-sm); padding-bottom: var(--spacing-sm); border-bottom: 1px solid var(--color-border);">
+                    <span>Total Commissions Earned:</span>
+                    <strong style="color: var(--color-success);">₱1,482,000</strong>
+                  </div>
+                  <div style="display: flex; justify-content: space-between;">
+                    <span>Average Commission per Sale:</span>
+                    <strong>₱82,333</strong>
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <h4>Performance Metrics</h4>
+                <div style="background-color: var(--color-lighter); padding: var(--spacing-md); border-radius: 4px;">
+                  <div style="display: flex; justify-content: space-between; margin-bottom: var(--spacing-sm);">
+                    <span>Conversion Rate:</span>
+                    <strong>68%</strong>
+                  </div>
+                  <div style="display: flex; justify-content: space-between;">
+                    <span>Client Satisfaction:</span>
+                    <strong>4.5/5 ⭐</strong>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============================================
+           Related Information
+           Links to properties and clients
+           ============================================ -->
+      <div class="card mt-lg">
+        <div class="card-header">
+          <h3>Properties Sold (This Month)</h3>
+          <p class="text-muted" style="font-size: 12px;">From Property Listing System</p>
+        </div>
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Property ID</th>
+                <th>Address</th>
+                <th>Client</th>
+                <th>Sale Price</th>
+                <th>Commission</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>PROP-001</td>
+                <td>123 Main Street, Metro Manila</td>
+                <td>John Doe (CLI-201)</td>
+                <td>₱3,500,000</td>
+                <td>₱105,000</td>
+              </tr>
+              <tr>
+                <td>PROP-002</td>
+                <td>456 Park Avenue, Cebu City</td>
+                <td>Jane Smith (CLI-202)</td>
+                <td>₱2,250,000</td>
+                <td>₱93,750</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ============================================
+           Payment History
+           Recent payouts to this agent
+           ============================================ -->
+      <div class="card mt-lg">
+        <div class="card-header">
+          <h3>Payment History</h3>
+          <p class="text-muted" style="font-size: 12px;">Recent commission payouts</p>
+        </div>
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Payment Date</th>
+                <th>Amount</th>
+                <th>Commission IDs</th>
+                <th>Payment Method</th>
+                <th>Reference #</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>November 21, 2024</td>
+                <td>₱158,250</td>
+                <td>COM-0512, COM-0481</td>
+                <td>Bank Transfer</td>
+                <td>BT-2024-AG102-001</td>
+                <td><span class="badge badge-success">Completed</span></td>
+              </tr>
+              <tr>
+                <td>October 31, 2024</td>
+                <td>₱245,600</td>
+                <td>COM-0498, COM-0499, COM-0500</td>
+                <td>Bank Transfer</td>
+                <td>BT-2024-AG102-002</td>
+                <td><span class="badge badge-success">Completed</span></td>
+              </tr>
+              <tr>
+                <td>September 30, 2024</td>
+                <td>₱189,750</td>
+                <td>COM-0475, COM-0476</td>
+                <td>Bank Transfer</td>
+                <td>BT-2024-AG102-003</td>
+                <td><span class="badge badge-success">Completed</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ============================================
+           Action Buttons
+           ============================================ -->
+      <div class="card mt-lg">
+        <div class="card-footer">
+          <a href="commission-summary.html" class="btn btn-outline">Back to Summary</a>
+          <button class="btn btn-primary">Generate Earnings Report</button>
+          <button class="btn btn-secondary">Request Payout</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============================================
+       Footer
+       ============================================ -->
+  <footer>
+    <div class="footer-content">
+      <p>&copy; 2024 Real Estate Agency Management System | Subsystem 3: Agent Commission</p>
+    </div>
+  </footer>
+</body>
+</html>
